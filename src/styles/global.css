@@ -1,4 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;700;900&display=swap");
+/* 中文字体（Noto Sans SC / Noto Serif SC）按需分段加载；
+   英文/数字字体（Fraunces、Manrope）自托管，体积小、同源加载、可靠缓存。
+   注意：所有 @import 必须置于其他规则之前，故中文字体 import 放最前。
+   显式导入实际用到的字重（600/700/800），避免只打默认 400 导致伪粗体回退。 */
+@import "./fonts-cn.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/fraunces/800.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
 @import "tailwindcss";
 
 :root {
@@ -235,7 +244,7 @@ img {
   color: var(--deep-sea);
   font-family: "Fraunces", "Noto Serif SC", serif;
   font-size: 76px;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 0.97;
 }
 
@@ -516,7 +525,7 @@ img {
   margin: 18px 0 20px;
   font-family: "Fraunces", "Noto Serif SC", serif;
   font-size: 44px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.08;
 }
 
@@ -632,7 +641,7 @@ img {
   margin: 0;
   font-family: "Fraunces", "Noto Serif SC", serif;
   font-size: 50px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.06;
 }
 
@@ -702,7 +711,7 @@ img {
   margin: 0 0 18px;
   font-family: "Fraunces", "Noto Serif SC", serif;
   font-size: 48px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.08;
 }
 
