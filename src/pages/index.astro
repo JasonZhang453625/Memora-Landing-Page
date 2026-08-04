@@ -27,7 +27,11 @@ import {
   Workflow,
 } from '@lucide/astro';
 
-const downloadUrl = 'https://github.com/JasonZhang453625/Article-Hub/releases/download/v2.1.3/app-release.apk';
+const fallbackVersion = '2.1.3';
+const releaseManifestUrl = 'https://api.memora.wang/downloads/android/latest.json';
+const serverDownloadUrl = 'https://api.memora.wang/downloads/android/latest.apk';
+const githubDownloadUrl =
+  'https://github.com/JasonZhang453625/Article-Hub/releases/latest/download/app-release.apk';
 const productName = '记忆海';
 const productNameEn = 'Memora';
 
@@ -181,7 +185,7 @@ const differentiators = [
             <span>{productNameEn}</span>
           </a>
           <div class="header-actions">
-            <a class="btn btn-primary" href={downloadUrl} target="_blank" rel="noreferrer">
+            <a class="btn btn-primary" href="#download">
               <ArrowDownToLine size={18} strokeWidth={2.2} />
               下载
             </a>
@@ -315,21 +319,46 @@ const differentiators = [
           </div>
         </section>
 
-        <section class="download-band scroll-panel" id="download" data-scroll-section>
+        <section
+          class="download-band scroll-panel"
+          id="download"
+          data-scroll-section
+          data-release-manifest-url={releaseManifestUrl}
+        >
           <div class="section download-layout">
             <div class="reveal">
               <div class="section-kicker">Download</div>
               <h2>把你的个人记忆留在自己手里。</h2>
               <p>
-                当前页面提供 Android APK 下载入口。记忆海不提供自有内容后端或 AI 代理后端；知识卡片、标签、文件夹、处理状态和向量索引优先留在本机。
+                Android APK 同时提供国内服务器与 GitHub 两个下载源，文件内容和版本保持一致。知识卡片、标签、文件夹和向量索引仍优先留在本机。
               </p>
             </div>
             <div class="download-cards reveal">
-              <a class="download-card" href={downloadUrl} target="_blank" rel="noreferrer">
-                <span class="download-icon"><ArrowDownToLine size={22} strokeWidth={2.2} /></span>
+              <a
+                class="download-card download-card-primary"
+                id="server-download"
+                href={serverDownloadUrl}
+                data-fallback-version={fallbackVersion}
+              >
+                <span class="download-icon"><Globe2 size={22} strokeWidth={2.2} /></span>
                 <span>
-                  <strong>Android APK</strong>
-                  <span>Memora 2.1.3 · GitHub Release 下载</span>
+                  <strong>国内服务器下载</strong>
+                  <span class="release-meta">Memora {fallbackVersion} · 国内网络推荐</span>
+                </span>
+                <ArrowRight size={20} strokeWidth={2.2} aria-hidden="true" />
+              </a>
+              <a
+                class="download-card"
+                id="github-download"
+                href={githubDownloadUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-fallback-version={fallbackVersion}
+              >
+                <span class="download-icon"><Archive size={22} strokeWidth={2.2} /></span>
+                <span>
+                  <strong>GitHub Release 下载</strong>
+                  <span class="release-meta">Memora {fallbackVersion} · 备用下载源</span>
                 </span>
                 <ArrowRight size={20} strokeWidth={2.2} aria-hidden="true" />
               </a>
@@ -378,6 +407,46 @@ const differentiators = [
       );
 
       document.querySelectorAll('.reveal').forEach((node) => revealObserver.observe(node));
+
+      const downloadSection = document.querySelector('#download');
+      const serverDownload = document.querySelector('#server-download');
+      const githubDownload = document.querySelector('#github-download');
+      const manifestUrl = downloadSection?.getAttribute('data-release-manifest-url');
+
+      const formatFileSize = (bytes) => {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '';
+        return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+      };
+
+      if (manifestUrl) {
+        fetch(manifestUrl, { cache: 'no-store' })
+          .then((response) => {
+            if (!response.ok) throw new Error(`Release manifest returned ${response.status}`);
+            return response.json();
+          })
+          .then((release) => {
+            if (!release || typeof release.version !== 'string') return;
+
+            if (serverDownload && typeof release.serverUrl === 'string') {
+              serverDownload.setAttribute('href', release.serverUrl);
+            }
+            if (githubDownload && typeof release.githubUrl === 'string') {
+              githubDownload.setAttribute('href', release.githubUrl);
+            }
+
+            const fileSize = formatFileSize(Number(release.size));
+            const suffix = fileSize ? ` · ${fileSize}` : '';
+            serverDownload?.querySelector('.release-meta')?.replaceChildren(
+              `Memora ${release.version}${suffix} · 国内网络推荐`
+            );
+            githubDownload?.querySelector('.release-meta')?.replaceChildren(
+              `Memora ${release.version}${suffix} · 备用下载源`
+            );
+          })
+          .catch(() => {
+            // The stable download URLs remain usable when metadata is temporarily unavailable.
+          });
+      }
 
       const scrollSections = Array.from(document.querySelectorAll('[data-scroll-section]'));
       const siteHeader = document.querySelector('.site-header');

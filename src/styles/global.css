@@ -744,6 +744,11 @@ img {
   transform: translateY(-2px);
 }
 
+.download-card-primary {
+  border-color: rgba(0, 174, 239, 0.46);
+  background: rgba(0, 174, 239, 0.13);
+}
+
 .download-card.disabled {
   opacity: 0.58;
 }
