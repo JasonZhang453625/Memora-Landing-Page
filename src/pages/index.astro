@@ -29,7 +29,6 @@ import {
 
 const fallbackVersion = '2.1.3';
 const releaseManifestUrl = 'https://api.memora.wang/downloads/android/latest.json';
-const serverDownloadUrl = 'https://api.memora.wang/downloads/android/latest.apk';
 const githubDownloadUrl =
   'https://github.com/JasonZhang453625/Article-Hub/releases/latest/download/app-release.apk';
 const productName = '记忆海';
@@ -337,13 +336,13 @@ const differentiators = [
               <a
                 class="download-card download-card-primary"
                 id="server-download"
-                href={serverDownloadUrl}
+                href={githubDownloadUrl}
                 data-fallback-version={fallbackVersion}
               >
                 <span class="download-icon"><Globe2 size={22} strokeWidth={2.2} /></span>
                 <span>
                   <strong>国内服务器下载</strong>
-                  <span class="release-meta">Memora {fallbackVersion} · 国内网络推荐</span>
+                  <span class="release-meta">Memora {fallbackVersion} · 国内源检测中</span>
                 </span>
                 <ArrowRight size={20} strokeWidth={2.2} aria-hidden="true" />
               </a>
@@ -444,7 +443,9 @@ const differentiators = [
             );
           })
           .catch(() => {
-            // The stable download URLs remain usable when metadata is temporarily unavailable.
+            serverDownload?.querySelector('.release-meta')?.replaceChildren(
+              `Memora ${serverDownload?.getAttribute('data-fallback-version') ?? ''} · 国内源暂不可用，已切换 GitHub`
+            );
           });
       }
 
