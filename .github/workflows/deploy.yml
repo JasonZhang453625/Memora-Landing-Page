@@ -1,0 +1,49 @@
+name: Deploy Landing Page
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: landing-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production-download
+    steps:
+      - name: Configure server SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.APK_DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.APK_DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.APK_DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.APK_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.APK_DEPLOY_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for value in DEPLOY_HOST DEPLOY_PORT DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            if [[ -z "${!value}" ]]; then
+              echo "Missing production-download secret: $value" >&2
+              exit 1
+            fi
+          done
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/memora_deploy"
+          chmod 600 "$HOME/.ssh/memora_deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Trigger server-side landing deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.APK_DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.APK_DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.APK_DEPLOY_USER }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -i "$HOME/.ssh/memora_deploy" -p "$DEPLOY_PORT" \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "memora-deploy-landing"
