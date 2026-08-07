@@ -15,6 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     environment: production-download
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
       - name: Configure server SSH
         env:
           DEPLOY_HOST: ${{ secrets.APK_DEPLOY_HOST }}
@@ -37,7 +52,7 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
 
-      - name: Trigger server-side landing deploy
+      - name: Sync dist to server
         env:
           DEPLOY_HOST: ${{ secrets.APK_DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.APK_DEPLOY_PORT }}
@@ -47,4 +62,7 @@ jobs:
           set -euo pipefail
           ssh -i "$HOME/.ssh/memora_deploy" -p "$DEPLOY_PORT" \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            "memora-deploy-landing"
+            "install -d -m 0755 /opt/memora-landing"
+          rsync -avz --delete -e \
+            "ssh -i $HOME/.ssh/memora_deploy -p $DEPLOY_PORT" \
+            dist/ "$DEPLOY_USER@$DEPLOY_HOST:/opt/memora-landing/"
