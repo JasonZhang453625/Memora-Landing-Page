@@ -787,6 +787,24 @@ img {
   text-align: center;
 }
 
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: rgba(16, 39, 63, 0.6);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: rgba(16, 39, 63, 0.9);
+}
+
 .beian {
   color: rgba(16, 39, 63, 0.55);
   font-size: 12px;

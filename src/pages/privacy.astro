@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="记忆海 Memora 隐私政策与 Hosted AI 数据保留说明" />
+    <link rel="icon" type="image/png" href="/images/memora-icon.png" />
+    <title>隐私政策 · 记忆海 Memora</title>
+    <style>
+      body { min-height: 100vh; background: #f4f8fb; color: #10273f; }
+      .privacy-shell { width: min(820px, calc(100vw - 32px)); margin: 0 auto; padding: 44px 0 72px; }
+      .privacy-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 34px; }
+      .privacy-brand { display: flex; align-items: center; gap: 11px; color: #10273f; font-weight: 800; text-decoration: none; }
+      .privacy-brand img { width: 38px; height: 38px; border-radius: 11px; }
+      .privacy-back { color: #0079c1; font-weight: 700; text-decoration: none; }
+      .privacy-card { padding: clamp(24px, 5vw, 52px); border: 1px solid rgba(16,39,63,.12); border-radius: 24px; background: rgba(255,255,255,.94); box-shadow: 0 24px 70px rgba(16,39,63,.09); }
+      h1 { margin: 0 0 8px; font-size: clamp(32px, 6vw, 48px); letter-spacing: -.04em; }
+      .updated { margin-bottom: 34px; color: rgba(16,39,63,.58); font-size: 13px; }
+      h2 { margin: 34px 0 12px; font-size: 21px; }
+      p, li { color: rgba(16,39,63,.78); font-size: 15px; line-height: 1.85; }
+      ul { display: grid; gap: 8px; padding-left: 22px; }
+      .notice { margin: 24px 0; padding: 16px 18px; border-left: 4px solid #00aeef; border-radius: 12px; background: rgba(0,174,239,.08); }
+      code { padding: 2px 6px; border-radius: 6px; background: rgba(16,39,63,.07); font-size: .9em; }
+      @media (max-width: 560px) { .privacy-shell { padding-top: 24px; } .privacy-card { border-radius: 18px; } }
+    </style>
+  </head>
+  <body>
+    <main class="privacy-shell">
+      <nav class="privacy-nav" aria-label="隐私政策导航">
+        <a class="privacy-brand" href="/"><img src="/images/memora-icon.png" alt="" />记忆海 Memora</a>
+        <a class="privacy-back" href="/">返回首页</a>
+      </nav>
+
+      <article class="privacy-card">
+        <h1>隐私政策</h1>
+        <div class="updated">生效及最近更新：2026 年 8 月 30 日</div>
+
+        <div class="notice">
+          记忆海采用本地优先设计。完整知识库、聊天线程和聊天消息以设备本地存储为主；只有在您主动启用账号同步或 Hosted AI 时，相关数据才会发送到记忆海后端。
+        </div>
+
+        <h2>1. 本地数据</h2>
+        <p>记忆、文件夹、本地索引、聊天线程、聊天消息和附件主要保存在您的设备中。聊天线程和聊天消息目前不属于云同步集合。</p>
+
+        <h2>2. BYOK AI</h2>
+        <p>当您配置自己的模型服务密钥（BYOK）时，AI 请求由 App 直接发送给您选择的模型服务商，不经过记忆海后端。相应服务商可能按照其自身政策处理或保留请求。</p>
+
+        <h2>3. Hosted AI 与 Agent</h2>
+        <p>当您使用记忆海 Hosted AI/Agent 时，问题、所选近期对话上下文及完成任务所需的附件或知识片段会发送到记忆海后端，并继续发送给所配置的模型或搜索服务商。</p>
+        <ul>
+          <li>运行期间，输入、检查点、事件和工具数据采用服务器端应用加密保存，以支持排队、断线重连和进程恢复。</li>
+          <li>运行结束后，后端会移除请求正文、检查点和临时工具内容，只保留精简请求元信息及加密的最终结果和事件。</li>
+          <li>这些内容不是端到端加密：后端必须在执行 Agent 或向您返回结果时解密处理。</li>
+        </ul>
+
+        <h2>4. 保留期限</h2>
+        <p>已完成、失败或取消的 Hosted AI durable run 及其级联事件最长保留 7 天，服务器每天执行清理。安全审计、配额和不含正文的运行元信息可能依照安全与运营要求按各自期限保留。</p>
+
+        <h2>5. 删除</h2>
+        <ul>
+          <li>在 App 中删除对话，会立即删除设备上的线程、消息和附件，并请求删除该对话关联的 Hosted AI run。</li>
+          <li>若设备离线或请求暂时失败，App 会保留不含正文的删除任务并在恢复网络、重新登录或下次启动后重试。</li>
+          <li>删除账号会删除该账号的设备、会话、同步数据、Hosted AI runs 和相关级联数据，但依法必须保留的安全记录除外。</li>
+        </ul>
+
+        <h2>6. 账号同步</h2>
+        <p>账号同步通过 HTTPS 传输记忆、文件夹、筛选组和设置。同步数据目前不是端到端加密，数据库管理员在严格授权和审计边界下具有技术访问能力。</p>
+
+        <h2>7. 联系与变更</h2>
+        <p>我们会在数据用途、保留期限或第三方处理方式发生实质变化时更新本页面和生效日期。隐私或数据删除问题可通过产品内反馈渠道联系我们。</p>
+      </article>
+    </main>
+  </body>
+</html>
