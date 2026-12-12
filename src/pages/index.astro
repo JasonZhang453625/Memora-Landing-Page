@@ -96,7 +96,7 @@ const notes = [
     color: '#FF5700',
     time: '9d ago',
     title: 'Local-first memory tools',
-    body: '数据、索引和处理状态保存在设备本地，AI 请求直连用户服务。',
+    body: '知识库保存在设备本地，登录后可使用记忆海托管的 AI 服务。',
   },
   {
     source: 'PDF',
@@ -118,7 +118,7 @@ const libraryLines = [
   { icon: Search, text: '标题、标签、摘要和来源统一搜索' },
   { icon: FolderOpen, text: '文件夹、嵌套文件夹和来源筛选保留手动控制' },
   { icon: Workflow, text: '处理失败进入进程页，不丢失已保存链接' },
-  { icon: ShieldCheck, text: 'API Key 不进入备份，索引可重建' },
+  { icon: ShieldCheck, text: '本地关键词检索，无需配置密钥' },
 ];
 
 const chatLines = [
@@ -146,8 +146,8 @@ const differentiators = [
   },
   {
     icon: LockKeyhole,
-    title: '本地优先与 BYOK',
-    body: '核心数据在本机，AI 请求直连用户配置的 OpenAI-compatible 服务。',
+    title: '本地知识库与托管 AI',
+    body: '在设置中分别选择对话、摘要和识图模型，AI 请求经记忆海后端处理。',
   },
   {
     icon: Network,
@@ -281,7 +281,7 @@ const differentiators = [
               <div class="section-kicker">2 | Recall by association</div>
               <h2 class="story-title">从翻找，变成通过联想召回。</h2>
               <p class="story-copy">
-                你不需要记住“保存在哪”，只需要知道自己“学过这个”。记忆海先从本地索引召回相关摘要，再让你配置的模型基于候选卡片回答。每个答案都带引用，继续点开就能回到原文。
+                你不需要记住“保存在哪”，只需要知道自己“学过这个”。记忆海从本地知识库查找相关记忆，再由你选择的对话模型回答。点开引用就能回到原文。
               </p>
               <div class="feature-lines">
                 {chatLines.map((line) => (
@@ -329,7 +329,7 @@ const differentiators = [
               <div class="section-kicker">Download</div>
               <h2>把你的个人记忆留在自己手里。</h2>
               <p>
-                Android APK 同时提供国内服务器与 GitHub 两个下载源，文件内容和版本保持一致。知识卡片、标签、文件夹和向量索引仍优先留在本机。
+                Android APK 同时提供国内服务器与 GitHub 两个下载源，文件内容和版本保持一致。知识卡片、标签和文件夹仍优先留在本机。
               </p>
             </div>
             <div class="download-cards reveal">
