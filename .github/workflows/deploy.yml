@@ -93,3 +93,7 @@ jobs:
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:/opt/memora-landing/"
           curl -fsS --retry 3 https://memora.wang/ -o "$RUNNER_TEMP/index.html"
           grep -Fq "data-fallback-version=\"$VERSION\"" "$RUNNER_TEMP/index.html"
+          for asset in cover.webp bed.webp wordmark.webp wave.webp travel.webp scan.svg memora.woff2 dive.mp4; do
+            curl -fsSL --retry 3 --max-time 45 "https://memora.wang/images/ocean/$asset" -o "$tmp/$asset"
+            cmp "dist/images/ocean/$asset" "$tmp/$asset"
+          done

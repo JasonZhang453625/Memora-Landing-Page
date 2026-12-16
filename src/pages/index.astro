@@ -17,7 +17,7 @@ const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js'))
   <title>记忆海 Memora · 你的 AI 记忆助手</title>
   <meta name="description" content="收藏网页、文件和笔记，交给记忆海整理。向 AI 提问，从答案里的引用回到原文。体验 Memora，下载安卓版。"/>
   <link rel="canonical" href="https://memora.wang/"/>
-  <link rel="icon" href="/ocean/wave.webp"/>
+  <link rel="icon" href="/images/ocean/wave.webp"/>
   <meta property="og:title" content="记忆海 Memora · 你的 AI 记忆助手"/>
   <meta property="og:description" content="收藏、整理，再用一句话找回来。"/>
   <meta property="og:type" content="website"/>
@@ -30,16 +30,16 @@ const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js'))
   <main id="voyage">
     <div id="stage">
       <div id="ocean" aria-hidden="true">
-        <img id="surface" class="panorama" alt="" fetchpriority="high" src="/ocean/cover.webp">
-        <img id="seabed" class="panorama" alt="" src="/ocean/bed.webp">
+        <img id="surface" class="panorama" alt="" fetchpriority="high" src="/images/ocean/cover.webp">
+        <img id="seabed" class="panorama" alt="" src="/images/ocean/bed.webp">
         <video id="film" class="panorama" preload="auto" muted playsinline disablepictureinpicture disableremoteplayback></video>
         <div id="rays"></div>
       </div>
       <div id="hero">
-        <button class="guide-link" data-act="guide" aria-haspopup="dialog"><img src="/ocean/wave.webp" alt="">使用指南</button>
+        <button class="guide-link" data-act="guide" aria-haspopup="dialog"><img src="/images/ocean/wave.webp" alt="">使用指南</button>
         <div class="hero-type">
           <h1 class="word">
-            <img alt="Memora" width="2172" height="724" fetchpriority="high" src="/ocean/wordmark.webp">
+            <img alt="Memora" width="2172" height="724" fetchpriority="high" src="/images/ocean/wordmark.webp">
             <i></i><i></i><i></i>
           </h1>
           <p>你的 AI 记忆助手</p>
@@ -71,7 +71,7 @@ const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js'))
           <div class="plane">
             <section class="pane current" id="memory" aria-label="记忆">
               <div class="toolbar">
-                <button class="glass bead brand" data-act="about" aria-label="关于记忆海"><img src="/ocean/wave.webp" alt=""></button>
+                <button class="glass bead brand" data-act="about" aria-label="关于记忆海"><img src="/images/ocean/wave.webp" alt=""></button>
                 <div class="glass bead find"><svg aria-hidden="true"><use href="#search-symbol"></use></svg>
                   <input type="search" id="search" aria-label="搜索记忆、标签或笔记" placeholder="搜索记忆、标签或笔记…" autocomplete="off" maxlength="70" enterkeyhint="search">
                   <button aria-label="清除搜索" id="clear" hidden><svg aria-hidden="true"><use href="#close"></use></svg></button>
@@ -132,7 +132,7 @@ const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js'))
         <button class="back-demo" data-go="recall"><svg aria-hidden="true"><use href="#right"></use></svg>返回体验</button>
         <div class="install-body">
           <div class="install-copy">
-            <img class="app-mark" src="/ocean/wave.webp" alt="" width="84" height="84">
+            <img class="app-mark" src="/images/ocean/wave.webp" alt="" width="84" height="84">
             <h2 id="download-title">带上你的记忆海</h2>
             <p>下一次灵感闪过，随手记进 Memora。</p>
             <div class="install-links">
@@ -144,7 +144,7 @@ const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js'))
             <small class="release-meta">Android · APK</small>
           </div>
           <figure class="qr">
-            <img src="/ocean/scan.svg" alt="扫码打开记忆海官方下载页" width="188" height="188"/>
+            <img src="/images/ocean/scan.svg" alt="扫码打开记忆海官方下载页" width="188" height="188"/>
             <figcaption>用手机扫码下载</figcaption>
           </figure>
         </div>
@@ -191,7 +191,7 @@ const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js'))
   </noscript>
 
   <script is:inline id="glass-shader" type="x-shader/x-fragment" set:html={shader}></script>
-  <script is:inline type="application/octet-stream" id="ocean-mp4" data-src="/ocean/dive.mp4"></script>
+  <script is:inline type="application/octet-stream" id="ocean-mp4" data-src="/images/ocean/dive.mp4"></script>
   <script is:inline set:html={script}></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Memora · surface, descent, and the two underwater views */
-@font-face{font-family:"Memora Sans";src:url("/ocean/memora.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Memora Sans";src:url("/images/ocean/memora.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   color-scheme:light;
   --ink:#10273f;
@@ -143,7 +143,7 @@ h1,h2,p{margin:0}
 .title-block b,.title-block small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .title-block b{font-size:15.5px;letter-spacing:.005em;font-weight:680;line-height:1.42}
 .title-block small{font-size:12px;font-weight:510;line-height:1.4;color:#345467}
-.thumb{flex:none;width:46px;height:46px;border-radius:10px;background:url("/ocean/travel.webp") 0% 0% / 201% 201%;box-shadow:0 1px 3px #0040651f,inset 0 0 0 1px #17324c15}
+.thumb{flex:none;width:46px;height:46px;border-radius:10px;background:url("/images/ocean/travel.webp") 0% 0% / 201% 201%;box-shadow:0 1px 3px #0040651f,inset 0 0 0 1px #17324c15}
 .photo-1{background-position:100% 0%}.photo-2{background-position:0% 100%}.photo-3{background-position:100% 100%}
 .add{height:52px;gap:6px;padding:0 18px;font-weight:600;letter-spacing:-.1px;font-size:14px;--tint:#10273fe6;color:#fff;background-image:linear-gradient(155deg,#ffffff2b 0%,transparent 56%,#4fbffc20)}
 .empty-results{padding:22px 12px;--radius:20px;justify-content:center;display:grid;text-align:center;gap:.6em}
