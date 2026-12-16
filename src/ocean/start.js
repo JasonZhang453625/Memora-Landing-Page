@@ -1,0 +1,9 @@
+  $$('.bead').forEach((node,i)=>setDrift(node,i));
+  drawLibrary();
+  drawAnswer(currentQuestion);
+  measure();
+  applyPreferences();
+  listen();
+  document.fonts.ready.then(scheduleGlass);
+  installVideo();
+  setupLanding();

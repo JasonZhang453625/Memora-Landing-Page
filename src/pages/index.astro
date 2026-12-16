@@ -1,572 +1,197 @@
 ---
-import '../styles/global.css';
-import {
-  Apple,
-  Archive,
-  ArrowDownToLine,
-  ArrowRight,
-  Bot,
-  Boxes,
-  BrainCircuit,
-  CheckCircle2,
-  Compass,
-  Database,
-  FileText,
-  FolderOpen,
-  Globe2,
-  KeyRound,
-  Library,
-  LockKeyhole,
-  MessageSquareText,
-  Network,
-  Search,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  Tags,
-  Workflow,
-} from '@lucide/astro';
-
-const fallbackVersion = '2.8.0';
-const releaseManifestUrl = 'https://api.memora.wang/downloads/android/latest.json';
-const githubDownloadUrl =
-  'https://github.com/JasonZhang453625/memora/releases/latest/download/app-release.apk';
-const productName = '记忆海';
-const productNameEn = 'Memora';
-
-const notes = [
-  {
-    source: 'Web',
-    color: '#00AEEF',
-    time: '7h ago',
-    title: 'Attention Is All You Need',
-    body: '只提取关键观点、标签与原文入口，压缩成可再次召回的记忆单元。',
-  },
-  {
-    source: 'X',
-    color: '#0F172A',
-    time: 'just now',
-    title: 'X 平台讨论：本地 AI 记忆流',
-    body: '从一条链接进入记忆海，自动完成知识化、标签与本地索引。',
-  },
-  {
-    source: 'WeChat',
-    color: '#09B83E',
-    time: '2d ago',
-    title: '端侧索引与个人记忆资产',
-    body: '保存后先落地，再处理；失败也会留在进程页等待重试，不丢记忆。',
-  },
-  {
-    source: 'Bilibili',
-    color: '#FB7299',
-    time: '1d ago',
-    title: '长视频观点如何变成知识卡片',
-    body: '把分散内容变成高密度知识颗粒，后续可以直接联想检索。',
-  },
-  {
-    source: 'Rednote',
-    color: '#FF355D',
-    time: '3h ago',
-    title: '个人记忆如何被整理',
-    body: '弱结构自动完成，强结构仍保留给用户控制。',
-  },
-  {
-    source: 'YouTube',
-    color: '#FF0033',
-    time: '5h ago',
-    title: 'AI Agents 研究清单',
-    body: '每个回答都必须回到真实卡片和原文入口。',
-  },
-  {
-    source: 'ChatGPT',
-    color: '#10A37F',
-    time: '4d ago',
-    title: 'OKF 是什么？',
-    body: '导出的记忆包可被其他 Memora 实例或外部 Agent 消费。',
-  },
-  {
-    source: 'Zhihu',
-    color: '#1677FF',
-    time: '6d ago',
-    title: '为什么收藏很少被再次使用',
-    body: '语义召回解决只记得概念、不记得标题的问题。',
-  },
-  {
-    source: 'Reddit',
-    color: '#FF5700',
-    time: '9d ago',
-    title: 'Local-first memory tools',
-    body: '知识库保存在设备本地，登录后可使用记忆海托管的 AI 服务。',
-  },
-  {
-    source: 'PDF',
-    color: '#7C8A98',
-    time: 'soon',
-    title: '研究资料与原文追溯',
-    body: '记忆卡片不是事实终点，原文始终保留用于核实。',
-  },
-];
-
-const flow = [
-  { icon: Send, title: '一键分享', text: '微信、知乎、Bilibili、小红书、X、YouTube 等来源统一进入。' },
-  { icon: Sparkles, title: '仿生提取', text: '过滤平台噪声，只保留标题、关键观点、标签与原文入口。' },
-  { icon: Database, title: '本地记忆', text: '知识卡片、标签、索引和处理状态保存在设备本地。' },
-  { icon: FileText, title: '追溯原文', text: '每次回答都能回到引用知识卡片和原始页面。' },
-];
-
-const libraryLines = [
-  { icon: Search, text: '标题、标签、摘要和来源统一搜索' },
-  { icon: FolderOpen, text: '文件夹、嵌套文件夹和来源筛选保留手动控制' },
-  { icon: Workflow, text: '处理失败进入进程页，不丢失已保存链接' },
-  { icon: ShieldCheck, text: '本地关键词检索，无需配置密钥' },
-];
-
-const chatLines = [
-  '先从本地索引召回相关摘要',
-  '模型只基于候选摘要回答',
-  '引用编号映射回真实 articleId',
-  '信息不足时明确拒绝编造',
-];
-
-const differentiators = [
-  {
-    icon: Globe2,
-    title: '跨平台低摩擦收集',
-    body: '从微信、小红书、知乎、Bilibili、X、YouTube 和普通网页直接接收链接。',
-  },
-  {
-    icon: Library,
-    title: '仿生记忆提取',
-    body: '不是保存整页噪声，而是提取标题、关键观点、标签和原文入口。',
-  },
-  {
-    icon: BrainCircuit,
-    title: '联想式全库召回',
-    body: '不要求先创建资料集，直接向全部已知识化内容提问。',
-  },
-  {
-    icon: LockKeyhole,
-    title: '本地知识库与托管 AI',
-    body: '在设置中分别选择对话、摘要和识图模型，AI 请求经记忆海后端处理。',
-  },
-  {
-    icon: Network,
-    title: 'Agent-friendly 记忆包',
-    body: '导出的记忆卡片可迁移、可分享，也可被外部 AI Agent 直接消费。',
-  },
-];
+import {readFileSync} from 'node:fs';
+import icons from '../ocean/symbols.svg?raw';
+import shader from '../ocean/glass.frag?raw';
+const fallbackVersion = '2.9.5';
+const source = (name) => readFileSync('src/ocean/' + name, 'utf8');
+const styles = source('controls.css') + source('landing.css');
+const modules = ['motion','story','glass','optical-surface','glass-press','water','demo','chat','popup','landing','start'];
+const script = "(()=>{\n'use strict';\n" + modules.map(name=>source(name+'.js')).join('\n') + '\n})();';
 ---
-
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <meta
-      name="description"
-      content="记忆海 Memora 是本地优先的仿生记忆提取工具：一键分享即知识化，对话即联想检索，原文始终可追溯。"
-    />
-    <link rel="icon" type="image/png" href="images/memora-icon.png" />
-    <title>记忆海 Memora | 本地优先的仿生记忆提取工具</title>
-  </head>
-  <body>
-    <div class="page-shell">
-      <canvas class="sea-canvas" id="sea-currents" aria-hidden="true"></canvas>
-      <div class="paper-grain" aria-hidden="true"></div>
-      <div class="topographic-field" aria-hidden="true"></div>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0464ad"/>
+  <title>记忆海 Memora · 你的 AI 记忆助手</title>
+  <meta name="description" content="收藏网页、文件和笔记，交给记忆海整理。向 AI 提问，从答案里的引用回到原文。体验 Memora，下载安卓版。"/>
+  <link rel="canonical" href="https://memora.wang/"/>
+  <link rel="icon" href="/ocean/wave.webp"/>
+  <meta property="og:title" content="记忆海 Memora · 你的 AI 记忆助手"/>
+  <meta property="og:description" content="收藏、整理，再用一句话找回来。"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://memora.wang/"/>
+  <meta property="og:image" content="https://memora.wang/images/memora-icon.png"/>
+  <style is:inline set:html={styles}></style>
+</head>
+<body>
+  <Fragment set:html={icons}/>
+  <main id="voyage">
+    <div id="stage">
+      <div id="ocean" aria-hidden="true">
+        <img id="surface" class="panorama" alt="" fetchpriority="high" src="/ocean/cover.webp">
+        <img id="seabed" class="panorama" alt="" src="/ocean/bed.webp">
+        <video id="film" class="panorama" preload="auto" muted playsinline disablepictureinpicture disableremoteplayback></video>
+        <div id="rays"></div>
+      </div>
+      <div id="hero">
+        <button class="guide-link" data-act="guide" aria-haspopup="dialog"><img src="/ocean/wave.webp" alt="">使用指南</button>
+        <div class="hero-type">
+          <h1 class="word">
+            <img alt="Memora" width="2172" height="724" fetchpriority="high" src="/ocean/wordmark.webp">
+            <i></i><i></i><i></i>
+          </h1>
+          <p>你的 AI 记忆助手</p>
+        </div>
+        <a class="download top-download" href="https://api.memora.wang/downloads/android/latest.apk" data-install aria-label="下载 Memora 安卓版">
+          <svg aria-hidden="true"><use href="#download-icon"></use></svg>下载安卓版
+        </a>
+        <button id="dive" type="button" data-go="memory">
+          <span class="plunge"><svg aria-hidden="true"><use href="#down"></use></svg></span>
+          <span><span class="on-mouse">滚动一次，</span><span class="on-touch">上滑一次，</span>潜入记忆海</span>
+        </button>
+      </div>
 
-      <header class="site-header">
-        <nav class="nav-shell" aria-label="主导航">
-          <a class="brand-link" href="#top" aria-label="记忆海 Memora 首页">
-            <img class="brand-mark" src="images/memora-icon.png" alt="" />
-            <span>{productNameEn}</span>
-          </a>
-          <div class="header-actions">
-            <a class="btn btn-primary" href="#download">
-              <ArrowDownToLine size={18} strokeWidth={2.2} />
-              下载
-            </a>
+      <section id="showcase" aria-label="Memora 互动演示" inert>
+        <div class="message" aria-live="polite" aria-atomic="true">
+          <div id="memory-copy" class="pitch current">
+            <h2>随手记下，<wbr>交给 AI 整理</h2>
+            <p>网页、笔记和文件，收进同一个记忆库。</p>
+            <button type="button" class="more" data-go="recall">试试回忆 <span class="more-arrow"><svg aria-hidden="true"><use href="#right"></use></svg></span></button>
           </div>
-        </nav>
-      </header>
+          <div id="recall-copy" class="pitch" aria-hidden="true" inert>
+            <h2>问一句，<wbr>就能想起来</h2>
+            <p>AI 从记忆里找答案，带你回到原文。</p>
+            <a class="download" href="https://api.memora.wang/downloads/android/latest.apk" data-install aria-label="下载 Memora 安卓版"><svg aria-hidden="true"><use href="#download-icon"></use></svg>下载安卓版</a>
+          </div>
+        </div>
 
-      <main id="top">
-        <section class="section hero scroll-panel" data-scroll-section>
-          <div class="hero-layout">
-            <div class="hero-copy-block reveal">
-              <div class="eyebrow">Bionic memory extraction</div>
-              <h1 class="hero-title">
-                <span>{productName}</span>
-                <span>{productNameEn}</span>
-                <span>只记该记的，<br class="mobile-only-break" />随时想得起。</span>
-              </h1>
-              <p class="hero-copy">
-                人类记忆不靠全量保存，而是过滤噪声、提取结构、通过联想唤起。记忆海把微信、知乎、Bilibili、小红书、X、YouTube 和全网内容转成高密度知识卡片，建立本地索引，并用带引用的对话帮你再次召回。
-              </p>
-            </div>
-
-            <div class="wheel-stage reveal" aria-label="滚筒式知识卡片动画">
-              <div class="wheel-label">
-                <span>Knowledge current</span>
-                <span>infinite recall</span>
-              </div>
-              <div class="wheel-shell">
-                <div class="axis-line" aria-hidden="true"></div>
-                <div class="wheel-glass-rim" aria-hidden="true"></div>
-                <div class="wheel-ring">
-                  {notes.map((note, index) => (
-                    <article class="wheel-card" style={`--i:${index}; --count:${notes.length};`}>
-                      <div class="card-meta">
-                        <span class="source-chip">
-                          <span class="source-dot" style={`background:${note.color}`}></span>
-                          {note.source}
-                        </span>
-                        <span>{note.time}</span>
-                      </div>
-                      <h3>{note.title}</h3>
-                      <p>{note.body}</p>
-                    </article>
-                  ))}
+        <div id="demo" aria-label="记忆海应用预览" role="group">
+          <div class="plane">
+            <section class="pane current" id="memory" aria-label="记忆">
+              <div class="toolbar">
+                <button class="glass bead brand" data-act="about" aria-label="关于记忆海"><img src="/ocean/wave.webp" alt=""></button>
+                <div class="glass bead find"><svg aria-hidden="true"><use href="#search-symbol"></use></svg>
+                  <input type="search" id="search" aria-label="搜索记忆、标签或笔记" placeholder="搜索记忆、标签或笔记…" autocomplete="off" maxlength="70" enterkeyhint="search">
+                  <button aria-label="清除搜索" id="clear" hidden><svg aria-hidden="true"><use href="#close"></use></svg></button>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="flow-strip reveal" aria-label="记忆海工作流">
-            {flow.map(({ icon: Icon, title, text }) => (
-              <div class="flow-step">
-                <Icon aria-hidden="true" strokeWidth={2} />
-                <strong>{title}</strong>
-                <span>{text}</span>
+              <div class="chips" role="group" aria-label="按来源筛选">
+                <button class="glass bead" data-filter="all" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"></use></svg>全部</button>
+                <button class="glass bead" data-filter="x" aria-pressed="false"><svg aria-hidden="true"><use href="#x"></use></svg>X</button>
+                <button class="glass bead web" data-filter="web" aria-pressed="false"><svg aria-hidden="true"><use href="#web"></use></svg>Web</button>
+                <button class="glass bead local" data-filter="local" aria-pressed="false"><svg aria-hidden="true"><use href="#local"></use></svg>Local</button>
+                <button class="glass bead wechat" data-filter="wechat" aria-pressed="false"><svg aria-hidden="true"><use href="#wechat"></use></svg>微信</button>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section class="story-band dark scroll-panel" id="library" data-scroll-section>
-          <div class="section story-grid">
-            <div class="story-copy-block reveal">
-              <div class="section-kicker">1 | Memory cards, not bookmarks</div>
-              <h2 class="story-title">知识库不是收藏夹，是经过提取的个人记忆。</h2>
-              <p class="story-copy">
-                所有保存过的链接都会先可靠落地，再被转成统一知识卡片。记忆海不追求保存整页噪声，而是提取标题、关键观点、标签和原文入口，把松散网页压缩成可浏览、可检索、可被 Agent 调用的记忆单元。
-              </p>
-              <div class="feature-lines">
-                {libraryLines.map(({ icon: Icon, text }) => (
-                  <div class="feature-line">
-                    <span>{text}</span>
-                    <Icon size={20} strokeWidth={2} aria-hidden="true" />
-                  </div>
-                ))}
+              <div id="library" aria-label="示例记忆" role="group"></div>
+              <div class="controls">
+                <button class="glass bead circle" data-act="folders" aria-label="文件夹"><svg aria-hidden="true"><use href="#folder"></use></svg></button>
+                <button class="glass bead add" data-act="add"><svg aria-hidden="true"><use href="#plus"></use></svg>添加</button>
               </div>
-            </div>
-            <figure class="phone-frame dark-phone reveal">
-              <img src="images/app-knowledge.jpg" alt="记忆海知识库界面截图，展示搜索、来源筛选和知识卡片列表。" />
-            </figure>
-            <aside class="side-note reveal" aria-label="知识库特性">
-              <span>Your memory</span>
-              <span>Your rules</span>
-              <span>Your knowledge, compressed.</span>
-            </aside>
-          </div>
-        </section>
+            </section>
 
-        <section class="light-section scroll-panel" id="chat" data-scroll-section>
-          <div class="section story-grid reverse">
-            <figure class="phone-frame reveal">
-              <img src="images/app-chat.jpg" alt="记忆海对话界面截图，展示带引用的 AI 回答和知识卡片来源。" />
-            </figure>
-            <div class="story-copy-block reveal">
-              <div class="section-kicker">2 | Recall by association</div>
-              <h2 class="story-title">从翻找，变成通过联想召回。</h2>
-              <p class="story-copy">
-                你不需要记住“保存在哪”，只需要知道自己“学过这个”。记忆海从本地知识库查找相关记忆，再由你选择的对话模型回答。点开引用就能回到原文。
-              </p>
-              <div class="feature-lines">
-                {chatLines.map((line) => (
-                  <div class="feature-line">
-                    <span>{line}</span>
-                    <CheckCircle2 size={20} strokeWidth={2} aria-hidden="true" />
-                  </div>
-                ))}
+            <section class="pane" id="recall" aria-label="回忆" aria-hidden="true" inert>
+              <div class="toolbar">
+                <button class="glass bead circle" data-act="history" aria-label="对话历史"><svg aria-hidden="true"><use href="#menu"></use></svg></button>
+                <button class="glass bead circle" data-act="tune" aria-label="对话设置"><svg aria-hidden="true"><use href="#tune"></use></svg></button>
               </div>
-            </div>
-            <aside class="side-note light-note reveal" aria-label="对话特性">
-              <span>Trace every answer.</span>
-              <span>Recall by meaning.</span>
-              <span>Go back to source.</span>
-            </aside>
-          </div>
-        </section>
-
-        <section class="section differentiators scroll-panel" id="trust" data-scroll-section>
-          <div class="section-heading reveal">
-            <h2>不是保存更多，而是让保存过的内容再次被想起。</h2>
-            <p>
-              记忆海的差异点不是单个 AI 摘要按钮，而是从低摩擦收集、仿生记忆提取、本地索引、联想式对话到原文追溯的完整闭环。
-            </p>
-          </div>
-          <div class="diff-grid reveal">
-            {differentiators.map(({ icon: Icon, title, body }) => (
-              <article class="diff-item">
-                <Icon aria-hidden="true" strokeWidth={2} />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          class="download-band scroll-panel"
-          id="download"
-          data-scroll-section
-          data-release-manifest-url={releaseManifestUrl}
-        >
-          <div class="section download-layout">
-            <div class="reveal">
-              <div class="section-kicker">Download</div>
-              <h2>把你的个人记忆留在自己手里。</h2>
-              <p>
-                Android APK 同时提供国内服务器与 GitHub 两个下载源，文件内容和版本保持一致。知识卡片、标签和文件夹仍优先留在本机。
-              </p>
-            </div>
-            <div class="download-cards reveal">
-              <a
-                class="download-card download-card-primary"
-                id="server-download"
-                href={githubDownloadUrl}
-                data-fallback-version={fallbackVersion}
-              >
-                <span class="download-icon"><Globe2 size={22} strokeWidth={2.2} /></span>
-                <span>
-                  <strong>国内服务器下载</strong>
-                  <span class="release-meta">Memora {fallbackVersion} · 国内源检测中</span>
-                </span>
-                <ArrowRight size={20} strokeWidth={2.2} aria-hidden="true" />
-              </a>
-              <a
-                class="download-card"
-                id="github-download"
-                href={githubDownloadUrl}
-                target="_blank"
-                rel="noreferrer"
-                data-fallback-version={fallbackVersion}
-              >
-                <span class="download-icon"><Archive size={22} strokeWidth={2.2} /></span>
-                <span>
-                  <strong>GitHub Release 下载</strong>
-                  <span class="release-meta">Memora {fallbackVersion} · 备用下载源</span>
-                </span>
-                <ArrowRight size={20} strokeWidth={2.2} aria-hidden="true" />
-              </a>
-              <div class="download-card disabled" aria-disabled="true">
-                <span class="download-icon"><Apple size={22} strokeWidth={2.2} /></span>
-                <span>
-                  <strong>iOS / TestFlight</strong>
-                  <span>分享入口完善后开放</span>
-                </span>
-                <span>Pending</span>
+              <div id="thread" aria-live="polite">
+                <div class="glass bead question" id="question"></div>
+                <button class="bead tool" data-act="sources">
+                  <svg aria-hidden="true"><use href="#layers"></use></svg><strong>记忆库</strong><span id="calls"></span><svg aria-hidden="true"><use href="#next"></use></svg>
+                </button>
+                <div class="glass bead answer" id="answer"></div>
               </div>
-              <div class="download-card disabled" aria-disabled="true">
-                <span class="download-icon"><Boxes size={22} strokeWidth={2.2} /></span>
-                <span>
-                  <strong>Desktop builds</strong>
-                  <span>Windows / macOS / Web 工程保留</span>
-                </span>
-                <span>Later</span>
+              <div id="chat-empty" class="bead" hidden>
+                <svg aria-hidden="true"><use href="#mi-chat_bubble_outline_rounded"></use></svg>
+                <h3>探索我的记忆海</h3>
+                <p>试试「那座白色灯塔怎么走？」</p>
               </div>
-            </div>
+              <div class="controls composer">
+                <button class="glass bead circle" data-act="attach" aria-label="引用一条记忆"><svg aria-hidden="true"><use href="#plus"></use></svg></button>
+                <button class="glass bead ask" id="ask" data-act="ask" aria-label="问问 Memora，选择示例问题"><span class="ask-copy">问问 Memora</span></button>
+                <button class="glass bead circle send" data-act="send" aria-label="发送所选问题"><svg aria-hidden="true"><use href="#send"></use></svg></button>
+              </div>
+            </section>
+            <nav class="dock" id="dock" aria-label="应用底部导航">
+              <div class="glass well" aria-hidden="true"><span class="pill"></span></div>
+              <div class="tabs">
+                <button data-tab="recall" aria-controls="recall"><svg aria-hidden="true"><use href="#chat"></use></svg><svg aria-hidden="true"><use href="#chat-fill"></use></svg><span>回忆</span></button>
+                <button data-tab="memory" aria-controls="memory" aria-current="page"><svg aria-hidden="true"><use href="#book"></use></svg><svg aria-hidden="true"><use href="#book-fill"></use></svg><span>记忆</span></button>
+                <button data-tab="settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gear"></use></svg><span>设置</span></button>
+              </div>
+              <div class="lens" aria-hidden="true" inert></div>
+            </nav>
           </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div>
-          <strong>{productName} / {productNameEn}</strong> · 一键分享即知识化，对话即联想检索，原文始终可追溯。
         </div>
-        <div class="footer-links">
-          <a href="/privacy">隐私政策</a>
-          <a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
-            粤ICP备2026029201号
-          </a>
+        <button class="surface-link" data-go="surface" aria-label="回到海面" title="回到海面"><svg aria-hidden="true"><use href="#up"></use></svg></button>
+      </section>
+
+      <section id="download" inert aria-labelledby="download-title" data-release-manifest-url="https://api.memora.wang/downloads/android/latest.json">
+        <button class="back-demo" data-go="recall"><svg aria-hidden="true"><use href="#right"></use></svg>返回体验</button>
+        <div class="install-body">
+          <div class="install-copy">
+            <img class="app-mark" src="/ocean/wave.webp" alt="" width="84" height="84">
+            <h2 id="download-title">带上你的记忆海</h2>
+            <p>下一次灵感闪过，随手记进 Memora。</p>
+            <div class="install-links">
+              <a id="server-download" class="download" href="https://api.memora.wang/downloads/android/latest.apk" data-fallback-version={fallbackVersion}>
+                <svg aria-hidden="true"><use href="#download-icon"></use></svg>下载安卓版
+              </a>
+              <a id="github-download" href="https://github.com/JasonZhang453625/memora/releases/latest/download/app-release.apk" data-fallback-version={fallbackVersion}>GitHub 备用下载 <span aria-hidden="true">↗</span></a>
+            </div>
+            <small class="release-meta">Android · APK</small>
+          </div>
+          <figure class="qr">
+            <img src="/ocean/scan.svg" alt="扫码打开记忆海官方下载页" width="188" height="188"/>
+            <figcaption>用手机扫码下载</figcaption>
+          </figure>
         </div>
-      </footer>
+        <footer>
+          <button data-act="guide">使用指南</button>
+          <a href="/privacy/">隐私政策</a>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026029201号</a>
+        </footer>
+        <button class="surface-link" data-go="surface" aria-label="回到海面"><svg aria-hidden="true"><use href="#up"></use></svg></button>
+      </section>
+      <nav class="depth-nav" aria-label="页面导航">
+        {['海面','记忆','回忆','下载'].map((name,i)=><button aria-label={name} data-go={['surface','memory','recall','download'][i]}><span>{name}</span></button>)}
+      </nav>
+      <canvas id="bubbles" aria-hidden="true"></canvas>
+      <div id="status" role="status"></div>
     </div>
+  </main>
+  <dialog id="chat-popover" aria-label="对话菜单">
+    <div class="menu-shadow" aria-hidden="true"></div>
+    <div id="menu-body">
+      <canvas id="menu-glass" aria-hidden="true"></canvas>
+      <div id="menu-list" data-glass-list role="menu"></div>
+    </div>
+    <div id="thread-more" role="menu" aria-label="管理对话" hidden></div>
+  </dialog>
+  <dialog id="thread-edit" aria-labelledby="edit-title">
+    <form>
+      <h3 id="edit-title"></h3>
+      <input type="text" maxlength="64" aria-label="对话名称" autocomplete="off" required>
+      <p>删除此对话及全部消息？</p>
+      <footer><button type="button">取消</button><button type="submit"></button></footer>
+    </form>
+  </dialog>
+  <dialog id="sheet" aria-labelledby="sheet-name">
+    <header>
+      <h2 id="sheet-name"></h2>
+      <button data-act="dismiss" aria-label="关闭"><svg aria-hidden="true"><use href="#close"></use></svg></button>
+    </header>
+    <div id="sheet-body"></div>
+  </dialog>
+  <noscript>
+    <style is:inline>#voyage{height:100dvh}#dive,#showcase,.depth-nav,.guide-link{display:none}</style>
+    <div style="position:fixed;bottom:10%;left:0;right:0;text-align:center"><a href="https://github.com/JasonZhang453625/memora/releases/latest/download/app-release.apk">备用下载</a> · <a href="/privacy/">隐私政策</a> · <a href="https://beian.miit.gov.cn/">粤ICP备2026029201号</a></div>
+  </noscript>
 
-    <script>
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.14 }
-      );
-
-      document.querySelectorAll('.reveal').forEach((node) => revealObserver.observe(node));
-
-      const downloadSection = document.querySelector('#download');
-      const serverDownload = document.querySelector('#server-download');
-      const githubDownload = document.querySelector('#github-download');
-      const manifestUrl = downloadSection?.getAttribute('data-release-manifest-url');
-
-      const formatFileSize = (bytes) => {
-        if (!Number.isFinite(bytes) || bytes <= 0) return '';
-        return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-      };
-
-      if (manifestUrl) {
-        fetch(manifestUrl, { cache: 'no-store' })
-          .then((response) => {
-            if (!response.ok) throw new Error(`Release manifest returned ${response.status}`);
-            return response.json();
-          })
-          .then((release) => {
-            if (!release || typeof release.version !== 'string') return;
-
-            if (serverDownload && typeof release.serverUrl === 'string') {
-              serverDownload.setAttribute('href', release.serverUrl);
-            }
-            if (githubDownload && typeof release.githubUrl === 'string') {
-              githubDownload.setAttribute('href', release.githubUrl);
-            }
-
-            const fileSize = formatFileSize(Number(release.size));
-            const suffix = fileSize ? ` · ${fileSize}` : '';
-            serverDownload?.querySelector('.release-meta')?.replaceChildren(
-              `Memora ${release.version}${suffix} · 国内网络推荐`
-            );
-            githubDownload?.querySelector('.release-meta')?.replaceChildren(
-              `Memora ${release.version}${suffix} · 备用下载源`
-            );
-          })
-          .catch(() => {
-            serverDownload?.querySelector('.release-meta')?.replaceChildren(
-              `Memora ${serverDownload?.getAttribute('data-fallback-version') ?? ''} · 国内源暂不可用，已切换 GitHub`
-            );
-          });
-      }
-
-      const scrollSections = Array.from(document.querySelectorAll('[data-scroll-section]'));
-      const siteHeader = document.querySelector('.site-header');
-      let scrollLocked = false;
-
-      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-      const headerOffset = () => siteHeader?.getBoundingClientRect().height ?? 0;
-      const sectionTop = (section) => section.getBoundingClientRect().top + window.scrollY - headerOffset();
-
-      const nearestSectionIndex = () => {
-        let nearestIndex = 0;
-        let nearestDistance = Number.POSITIVE_INFINITY;
-
-        scrollSections.forEach((section, index) => {
-          const distance = Math.abs(sectionTop(section) - window.scrollY);
-          if (distance < nearestDistance) {
-            nearestDistance = distance;
-            nearestIndex = index;
-          }
-        });
-
-        return nearestIndex;
-      };
-
-      const goToSection = (index) => {
-        const nextIndex = clamp(index, 0, scrollSections.length - 1);
-        const nextSection = scrollSections[nextIndex];
-        if (!nextSection) return;
-
-        scrollLocked = true;
-        window.scrollTo({
-          top: Math.max(0, sectionTop(nextSection)),
-          behavior: reducedMotion ? 'auto' : 'smooth',
-        });
-
-        window.setTimeout(() => {
-          scrollLocked = false;
-        }, reducedMotion ? 160 : 920);
-      };
-
-      window.addEventListener(
-        'wheel',
-        (event) => {
-          if (event.ctrlKey || Math.abs(event.deltaY) < 8 || scrollSections.length < 2) return;
-          event.preventDefault();
-          if (scrollLocked) return;
-
-          const direction = event.deltaY > 0 ? 1 : -1;
-          const currentIndex = nearestSectionIndex();
-          goToSection(currentIndex + direction);
-        },
-        { passive: false }
-      );
-
-      const canvas = document.querySelector('#sea-currents');
-      const ctx = canvas?.getContext('2d');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let width = 0;
-      let height = 0;
-      let raf = 0;
-      let t = 0;
-
-      const resizeCanvas = () => {
-        if (!canvas || !ctx) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      };
-
-      const drawCurrents = () => {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, width, height);
-        ctx.lineWidth = 1;
-        ctx.globalAlpha = 0.42;
-
-        for (let band = 0; band < 12; band += 1) {
-          const yBase = (height / 11) * band + Math.sin(t * 0.01 + band) * 14;
-          ctx.beginPath();
-          for (let x = -60; x <= width + 60; x += 18) {
-            const y =
-              yBase +
-              Math.sin(x * 0.008 + band * 0.9 + t * 0.012) * 22 +
-              Math.cos(x * 0.018 + band + t * 0.008) * 9;
-            if (x === -60) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = band % 2 ? 'rgba(0, 174, 239, 0.24)' : 'rgba(16, 39, 63, 0.18)';
-          ctx.stroke();
-        }
-
-        ctx.globalAlpha = 0.28;
-        for (let i = 0; i < 42; i += 1) {
-          const x = (i * 97 + t * 0.28) % (width + 160) - 80;
-          const y = (Math.sin(i * 3.2 + t * 0.012) * 0.5 + 0.5) * height;
-          ctx.beginPath();
-          ctx.arc(x, y, i % 4 === 0 ? 1.8 : 1.1, 0, Math.PI * 2);
-          ctx.fillStyle = i % 3 === 0 ? 'rgba(0, 174, 239, 0.44)' : 'rgba(16, 39, 63, 0.28)';
-          ctx.fill();
-        }
-
-        t += 1;
-        if (!reducedMotion) raf = requestAnimationFrame(drawCurrents);
-      };
-
-      resizeCanvas();
-      drawCurrents();
-      window.addEventListener('resize', () => {
-        cancelAnimationFrame(raf);
-        resizeCanvas();
-        drawCurrents();
-      });
-    </script>
-  </body>
+  <script is:inline id="glass-shader" type="x-shader/x-fragment" set:html={shader}></script>
+  <script is:inline type="application/octet-stream" id="ocean-mp4" data-src="/ocean/dive.mp4"></script>
+  <script is:inline set:html={script}></script>
+</body>
 </html>

@@ -1,21 +1,15 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const distDir = fileURLToPath(new URL('../dist/', import.meta.url));
-const htmlPath = join(distDir, 'index.html');
-const html = await readFile(htmlPath, 'utf8');
-
-const cssHref = html.match(/<link rel="stylesheet" href="([^"]+\.css)">/)?.[1];
-if (!cssHref) {
-  throw new Error('Could not find built CSS link in dist/index.html');
+const dist = new URL('../dist/', import.meta.url);
+let html = await readFile(new URL('index.html', dist), 'utf8');
+const types = { webp: 'image/webp', svg: 'image/svg+xml', woff2: 'font/woff2' };
+for (const path of new Set(html.match(/\/ocean\/[\w-]+\.(?:webp|svg|woff2)/g))) {
+  const bytes = await readFile(new URL(path.slice(1), dist));
+  html = html.replaceAll(path, 'data:' + types[path.split('.').at(-1)] + ';base64,' + bytes.toString('base64'));
 }
-
-const cssPath = join(distDir, cssHref.replace(/^\/+/, ''));
-const css = await readFile(cssPath, 'utf8');
-const standalone = html.replace(
-  /<link rel="stylesheet" href="[^"]+\.css">/,
-  `<style data-inlined-from="${cssHref}">\n${css}\n</style>`
-);
-
-await writeFile(join(distDir, 'article-hub-landing.html'), standalone, 'utf8');
+const film = await readFile(new URL('ocean/dive.mp4', dist));
+const standalone = html.replace(/data-src="\/ocean\/dive.mp4"\s*>/, '>' + film.toString('base64'))
+  .replaceAll('href="/privacy/"', 'href="https://memora.wang/privacy/"');
+if (/(?:src=|href=|url\()["']\/ocean\//.test(standalone) || !standalone.includes('id="ocean-mp4"')) throw Error('Incomplete asset export');
+const credits = await readFile(new URL('ocean/credits.txt', dist), 'utf8');
+await writeFile(new URL('article-hub-landing.html', dist), standalone + '\n<!--\n' + credits + '-->\n');
