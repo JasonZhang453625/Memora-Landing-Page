@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, BookOpen, ChevronRight, FileText, Globe, MessageCircle, Plus, RefreshCw, Sparkles } from 'lucide-react'
-import { GlassButton, GlassCard, GlassSwap, GlassTabs } from '@/components/liquid-glass'
+import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+import { GlassButton, GlassCard, GlassSwap } from '@/components/liquid-glass'
 import { GlassDialog, GlassDialogTrigger, GlassDialogContent, GlassDialogTitle, GlassDialogDescription, GlassDialogFooter, GlassDialogClose } from '@/components/liquid-glass/glass-dialog'
 import { GlassPopover, GlassPopoverTrigger, GlassPopoverContent, GlassPopoverTitle, GlassPopoverDescription, GlassPopoverClose } from '@/components/liquid-glass/glass-popover'
 import { GlassSearch } from '@/components/liquid-glass/glass-search'
@@ -133,8 +134,17 @@ export default function Demo() {
     <picture><source media="(max-width: 780px)" srcSet="/images/coast-mobile.webp" /><img className="coast" alt="" fetchPriority="high" width="1920" height="819" src="/images/coast.webp" /></picture>
     <div className="preview">
       {tab === 'chat' ? <Recall /> : <Library items={items} save={save} />}
-      <GlassTabs aria-label="体验记忆海" options={tabs} value={tab} onValueChange={setTab} size="lg"
-        className="!bg-white/85" />
+      <GlassCard className="rounded-full p-1">
+        <SegmentedControl aria-label="体验记忆海" value={tab} onValueChange={next => next && setTab(next)}
+          className="flex gap-1">
+          {tabs.map(({value, label, icon}) =>
+            <SegmentedControlItem key={value} value={value}
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold text-neutral-600 aria-checked:bg-white aria-checked:text-neutral-950 focus-visible:ring-2 focus-visible:ring-blue-500 [&_svg]:size-4">
+              {icon}{label}
+            </SegmentedControlItem>
+          )}
+        </SegmentedControl>
+      </GlassCard>
     </div>
     <small className="caption">示例体验</small>
   </section>
