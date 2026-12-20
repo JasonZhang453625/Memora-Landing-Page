@@ -1,0 +1,408 @@
+/* The film runs inside the same stage and phone as the hands-on demo. */
+.keynote {
+  --phone: clamp(288px, min(24vw, 35vh), 342px);
+  --ease: cubic-bezier(.16,.85,.18,1);
+  position: relative;
+  isolation: isolate;
+  background: #eef8ff;
+  border-radius: 24px;
+  color: #101011;
+  scroll-margin-top: 12px;
+}
+.keynote[data-expanded="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.theater {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: inherit;
+  background: #eef8ff url(/images/stage.webp) center / 100% 100% no-repeat;
+}
+.stage-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 34% 70% at 72% 45%, #ffffffba, transparent),
+              radial-gradient(ellipse 22% 32% at 89% 44%, #ffffff94, transparent);
+  mix-blend-mode: screen;
+}
+.presentation {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding: 36px 6% 12px 8%;
+}
+.pitch { position: relative; z-index: 1; pointer-events: none; }
+.pitch button { pointer-events: auto; }
+.shot-tag, .transport, .phone-status, .phone-status span, .share-targets, .link-snippet, .demo-tools { display: flex; align-items: center; }
+.shot-tag { gap: 12px; color: #264760; font-size: clamp(14px, 1.28vw, 20px); font-weight: 550; letter-spacing: .03em; }
+.memora-mark { width: 2.35em; height: 2.35em; object-fit: contain; }
+.pitch h2 { margin: 20px 0; font-size: clamp(44px, 4.8vw, 82px); font-weight: 700; line-height: 1.17; letter-spacing: 0; }
+.pitch h2 span { display: block; width: fit-content; }
+.pitch h2 span + span {
+  background: linear-gradient(112deg,#0a6ad1,#098edb 40%,#069dd5 65%,#157bde);
+  background-size: 142% 100%;
+  background-position: 62% 0;
+  color: transparent;
+  background-clip: text;
+}
+.pitch p { color: #414b56; font-size: clamp(15px,1.35vw,21px); line-height: 1.75; white-space: pre-line; }
+.pitch button { margin-top: 26px; }
+.transport { z-index: 2; gap: 10px; padding: 12px 3% 22px; background: linear-gradient(transparent,#ffffff63); }
+.timeline { position: relative; min-width: 0; flex: 1; display: flex; margin-inline: 10px; }
+.timeline input {
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  cursor: pointer;
+  touch-action: pan-y;
+  background: linear-gradient(to right,  #168eec var(--position,0%), #345b792e var(--position,0%)) center / 100% 4px no-repeat;
+}
+.timeline input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; background: white; border-radius: 50%; box-shadow: 0 1px 5px #27619861; border: 2px solid #168eec; }
+.timeline input::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid #168eec; background: white; border-radius: 50%; }
+.timeline i { position: absolute; top: calc(50% - 2px); height: 4px; width: 2px; background: #fff; pointer-events: none; }
+.timecode { font: 500 13px/1 Arial,sans-serif; color: #344456; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.transport > button:last-child { margin-left: auto; }
+.transport button { flex-shrink: 0; }
+
+/* Polished metal body, black inner bezel and a separate screen plane. */
+.camera { perspective: 1300px; display: grid; place-items: center; }
+.handset {
+  width: var(--phone);
+  aspect-ratio: .502;
+  position: relative;
+  padding: 8px;
+  border-radius: 15.5% / 7.78%;
+  background: linear-gradient(112deg,#7c8996,#fff 9%,#b1c0cf 24%,#f3f9ff 40%,#8a99aa 58%,#fff 75%,#bbc9d6 93%,#65768b);
+  box-shadow: inset 0 0 1px 1px white, inset 0 0 2px 2px #7b8fa6, -2px 1px 0 #94a4b4, -3px 2px 2px #f1f9ff, 0 20px 42px -8px #366b953b, 0 38px 60px -15px #699ecd42;
+  container-type: inline-size;
+}
+.handset::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 15% / 7.45%;
+  background: #05060a;
+  box-shadow: 0 0 2px #030712;
+}
+.side-switch, .side-volume {
+  position: absolute;
+  width: 3px; border-radius: 3px;
+  background: linear-gradient(#b6c6da,#293344 9%,#7586a1 90%,#182232);
+}
+.side-switch { right: -3px; height: 13%; top: 31%; }
+.side-volume { left: -4px; height: 16%; top: 22%; }
+.display {
+  position: relative;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 13.6% / 6.67%;
+  background: #eff9ff;
+  font-size: 5.35cqw;
+  line-height: 1.5;
+}
+.phone-status {
+  position: absolute; inset: 0 0 auto; height: 4.5%;
+  padding: 1% 8% 0; justify-content: space-between;
+  font: 600 3.95cqw Arial,sans-serif;
+  z-index: 4; pointer-events: none;
+}
+.phone-status span { gap: 1cqw; }
+.phone-status svg { width: 4.9cqw; height: 4.9cqw; stroke-width: 2.35; }
+.phone-status svg:last-child { width: 7cqw; height: 7cqw; }
+.phone-status i { position: absolute; left: 48%; width: 4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#253360 0%,#020202 44%); box-shadow: 0 0 0 1px #111; }
+.gesture { position: absolute; z-index: 5; bottom: .88%; left: 33%; width: 34%; height: 1.1cqw; border-radius: 8px; background: currentColor; pointer-events: none; }
+
+.take, .take > div { height: 100%; }
+.take { pointer-events: none; }
+.post-shot {
+  position: relative; height: 100%; background: white; padding: 9.5cqw 4.7cqw 0;
+  color: #0f1419; font-size: 4.65cqw; line-height: 1.58;
+}
+.post-header, .post-author, .post-actions { display: flex; align-items: center; }
+.post-header { height: 14cqw; gap: 6cqw; font-size: 5.35cqw; }
+.post-header span { margin-left: auto; font-size: 3.5cqw; color: #657786; }
+.post-shot button { cursor: pointer; }
+.post-shot button:focus-visible { outline: 2px solid #219bef; border-radius: 2cqw; }
+.post-shot svg { width: 5.6cqw; height: 5.6cqw; }
+.post-header button, .post-actions button { padding: 3cqw; margin: -3cqw; }
+.post-author { gap: 2.6cqw; margin-block: 4cqw; line-height: 1.38; }
+.post-author svg { margin-left: auto; width: 6.5cqw; height: 6.5cqw; }
+.post-author small { display: block; color: #536471; font-size: 3.9cqw; }
+.post-author img { border-radius: 50%; width: 12cqw; height: 12cqw; object-fit: cover; }
+.post-shot > p { text-wrap: pretty; }
+.post-shot > .film-photo {
+  width: 100%; height: 72cqw; margin-top: 4cqw; border-radius: 4.5cqw;
+  object-fit: cover; object-position: 50% 47%; border: 1px solid #0001;
+}
+.post-meta { color: #536471; font-size: 4cqw; margin-block: 3.5cqw; }
+.post-actions {
+  color: #536471; border-block: 1px solid #e2e9ed;
+  justify-content: space-between; padding: 3.7cqw 2cqw;
+}
+.post-actions svg { stroke-width: 1.8; }
+.post-actions button:hover { color: #129beb; }
+.post-reply { color: #697986; margin-top: 4cqw; font-size: 4.2cqw; }
+.share-overlay, .share-scrim { position: absolute; inset: 0; }
+.share-overlay { z-index: 1; }
+.share-scrim { background: #0a203b47; width: 100%; height: 100%; }
+.share-targets .memora-mark { width: 14cqw; height: 14cqw; object-fit: contain; }
+.share-tray {
+  position: absolute; bottom: 0; left: 0; right: 0; border-radius: 10cqw 10cqw 0 0; padding: 4cqw 6cqw 11cqw;
+  background: #f5f8ff; color: #112037;
+}
+.drag-handle { display: block; height: 1.4cqw; width: 14cqw; border-radius: 8px; background: #bbc4d0; margin: 0 auto 6cqw; }
+.share-targets { padding-top: 6cqw; justify-content: space-around; font-size: 4.5cqw; }
+.share-targets span { width: 18cqw; height: 18cqw; display: grid; place-items: center; margin-bottom: 2cqw; border-radius: 5cqw; color: #087df1; background: white; }
+.share-targets > div { text-align: center; }
+.link-snippet { gap: 4cqw; padding: 3cqw; background: #e6edf8; border-radius: 5cqw; font-weight: 600; }
+.link-snippet small { display: block; font-weight: 400; color: #58687f; }
+.link-snippet img { width: 19cqw; height: 19cqw; border-radius: 3cqw; object-fit: cover; }
+
+/* The same three jump points are available while playing and while paused. */
+.shot-tag span { border-left: 1px solid #aac5db; padding-left: 12px; }
+.chapter-picker { display: flex; align-items: center; gap: 8px; margin-top: 28px; pointer-events: auto; }
+.pitch .chapter-picker button { margin: 0; }
+@media (max-width: 900px) {
+  .pitch .chapter-picker button { padding-inline: 10px; font-size: 12px; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 600px) {
+  .chapter-picker { margin-top: 10px; }
+  .shot-tag span { padding-left: 6px; }
+}
+
+/* The movie and the interactive player share the same Flutter frames. */
+.app-frame { position: absolute; inset: 0; height: 100%; width: 100%; user-select: none; pointer-events: none; }
+.demo-tools { margin-top: 24px; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
+.pitch .demo-tools button { margin: 0; padding-inline: 15px; }
+.phone-action {
+  position: absolute; display: block; cursor: pointer; background: transparent;
+  border-radius: 3cqw; color: transparent; touch-action: manipulation;
+}
+.phone-action:focus-visible, .phone-action:hover {
+  background: #55bff51a; outline: 1.5px solid #00a0ed; outline-offset: -1px;
+}
+.phone-editor, .phone-search {
+  position: absolute; border: none; resize: none; padding: 0;
+  outline: none; color: #10273f; font-size: 4.1cqw; line-height: 1.5;
+  background: transparent;
+}
+.phone-editor:focus, .phone-editor:not(:placeholder-shown) { background: white; }
+.phone-search:focus, .phone-search:not(:placeholder-shown) { background: #f4f7fa; }
+.phone-editor:focus-visible, .phone-search:focus-visible { outline: 1px solid #00aeef; border-radius: 2cqw; }
+.phone-results {
+  position: absolute; left: 0; right: 0; top: 29%; bottom: 21%; padding: 1% 4.1%;
+  background: #f4f8fb; overflow-y: auto; scrollbar-width: none;
+}
+.phone-results::-webkit-scrollbar { display: none; }
+.phone-results button {
+  width: 100%; min-height: 16.4cqw; border-radius: 5.1cqw; border: 1px solid #e4dcff;
+  display: flex; align-items: center; gap: 2.6cqw; margin-bottom: 2cqw; padding: 2.5cqw 3cqw;
+  font-size: 3.85cqw; color: #10273f; font-weight: 600; background: white; cursor: pointer; text-align: left;
+}
+.phone-results svg { color: #7545fc; width: 8.7cqw; height: 8.7cqw; padding: 2cqw; background: #f1ecff; border-radius: 3cqw; flex: none; }
+.phone-results button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-results small { display: block; color: #617c91; font-weight: 500; }
+.phone-results > p { font-size: 3.8cqw; color: #52677e; text-align: center; margin: 15% 0; }
+.phone-copy { position: absolute; inset: 12% 0 3%; padding: 5%; font-size: 4.1cqw; overflow: auto; background: #f4f8fb; overflow-wrap: anywhere; }
+.phone-copy h3 { margin-bottom: 5%; font-size: 5.6cqw; font-weight: 700; }
+.phone-copy p { padding: 4%; white-space: pre-wrap; background: white; border-radius: 4cqw; }
+
+/* Each shot has its own local time. The player seeks only the film-* animations. */
+.keynote[data-live="false"] .stage-light { animation: film-light 5s ease-in-out both; }
+.keynote[data-live="false"] .handset { animation: film-turn 1.22s var(--ease) both; }
+.keynote[data-scene="0"] .handset { animation: film-arrive 2.4s cubic-bezier(.18,.74,.24,1) both; }
+.keynote[data-scene="1"] .handset { animation: film-share 1.4s var(--ease) both; }
+.keynote[data-scene="4"] .handset { animation: film-zoom 2.1s var(--ease) both; }
+.keynote[data-live="false"] .display::after {
+  content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: linear-gradient(117deg, transparent 28%,#ffffff30 42%,#ffffff07 48%,transparent 60%);
+  animation: film-glint 1.6s var(--ease) both;
+}
+.keynote[data-live="false"]:not([data-scene="0"]) .pitch > p,
+.keynote[data-live="false"]:not([data-scene="0"]) .pitch h2 span {
+  animation: film-type .75s var(--ease) both;
+}
+.keynote .pitch h2 span + span { animation-delay: .115s !important; }
+.keynote .pitch > p { animation-delay: .2s !important; }
+.keynote[data-scene="0"] .pitch h2 span + span { animation: film-spectrum 3.85s ease both; }
+
+.take .share-overlay { animation: film-answer .2s 2.78s both; }
+.take .share-tray { animation: film-sheet .68s 2.78s var(--ease) both; }
+.save-sheet { z-index: 2; animation: film-enter .48s 4.5s var(--ease) both; }
+.tap { position: relative; }
+.tap::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 23cqw; height: 23cqw;
+  margin: -11.5cqw 0 0 -11.5cqw; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px white, 0 0 18px #66ceff, inset 0 0 18px #98e3ff;
+  background: #d7f3ff75;
+  animation: film-touch .7s var(--tap) ease-out both;
+}
+.share-pulse { --tap: 2.45s; }
+.target-pulse { --tap: 4.08s; }
+.screen-tap { position: absolute; z-index: 3; pointer-events: none; }
+.screen-tap::after { box-shadow: 0 0 0 2px #0099ef, inset 0 0 0 2px white; background: #6bd9ff72; }
+.save-pulse { left: 73%; top: 94%; --tap: 6.31s; }
+.article-pulse { left: 56%; top: 34%; --tap: .74s; }
+.send-pulse { left: 91%; top: 85%; --tap: .64s; }
+.confirm-pulse { left: 78%; top: 62.4%; --tap: 2.65s; }
+.open-note-pulse { left: 81%; top: 46.5%; --tap: 4.27s; }
+.detail-in { animation: film-enter .48s 1.12s var(--ease) both; }
+.ask-in { animation: film-enter .46s 1.88s var(--ease) both; }
+.note-shot .reply-in { animation: film-reply 1.64s 2.78s ease both; }
+.preference-shot .reply-in { animation: film-reply 1.2s .68s ease both; }
+.profile-in { animation: film-enter .46s 3.15s var(--ease) both; }
+.question-in { animation: film-answer .2s .94s ease both; }
+.connect-shot .reply-in { animation: film-reply 2.1s 1.45s ease both; }
+.done-in { animation: film-answer .25s 3.04s ease both; }
+.note-in { animation: film-enter .46s 4.61s var(--ease) both; }
+@keyframes film-enter { from { opacity: 0; transform: translateX(5%); } }
+@keyframes film-answer { from { opacity: 0; } }
+@keyframes film-reply { from { clip-path: inset(0 0 80%); } to { clip-path: inset(0); } }
+
+@keyframes film-light { 0% { opacity: .5; transform: translate3d(-5%,5%,0); } 45% { opacity: 1; } 100% { opacity: .55; transform: translate3d(6%,-5%,0); } }
+@keyframes film-arrive {
+  from { transform: translate3d(-3%,2%,0) rotateY(-28deg) rotateZ(7deg) scale(.97); }
+  46% { transform: translate3d(1%,0,0) rotateY(-10deg) rotateZ(3deg) scale(.98); }
+  88% { transform: translate3d(0,0,0) rotateY(-4deg) rotateZ(1deg); }
+  to { transform: none; }
+}
+@keyframes film-turn { from { transform: translate3d(8%,1%,0) rotateY(-22deg) rotateZ(3deg) scale(.91); } to { transform: none; } }
+@keyframes film-share { 0%,100% { transform: none; } 32% { transform: rotateY(12deg) rotateZ(-3deg) scale(.97); } 70% { transform: scale(1.045); } }
+@keyframes film-zoom { 0% { transform: rotateY(22deg) rotateZ(-3deg) scale(.91); } 60% { transform: scale(1.025); } to { transform: none; } }
+@keyframes film-glint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes film-spectrum { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@keyframes film-type { from { opacity: 0; transform: translate3d(0,28px,0); filter: blur(9px); } }
+@keyframes film-sheet { from { transform: translate3d(0,105%,0); } }
+@keyframes film-touch { 0% { opacity: 0; transform: scale(.2); } 26% { opacity: 1; transform: scale(.45); } 100% { opacity: 0; transform: scale(1.35); } }
+
+@media (max-width: 1000px) {
+  .presentation { padding-inline: 5%; }
+  .keynote[data-live="true"] .presentation { grid-template-columns: minmax(0, 1fr) minmax(var(--phone), 46%); column-gap: 10px; }
+  .pitch h2 { font-size: 5vw; }
+  .pitch p { font-size: 14px; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 600px) {
+  .keynote { --phone: clamp(248px, calc(50svh - 111px), 267px); border-radius: 20px; }
+  .keynote[data-live="false"] { --phone: clamp(205px, calc(50svh - 125px), 267px); }
+  .theater { background-size: auto 100%; background-position: 86% center; }
+  .presentation, .keynote[data-live="true"] .presentation { grid-template-columns: 1fr; align-content: center; gap: 12px; padding: 20px 4px 0; }
+  .pitch { text-align: center; min-height: 142px; display: grid; justify-items: center; align-content: center; }
+  .shot-tag { font-size: 12px; gap: 6px; }
+  .shot-tag .memora-mark { width: 26px; height: 26px; }
+  .pitch h2 { display: flex; white-space: nowrap; font-size: clamp(20px,5.9vw,32px); margin: 7px 0 10px; letter-spacing: 0; }
+  .pitch p { font-size: clamp(12px,3.4vw,15px); line-height: 1.6; }
+  .keynote[data-live="true"] .shot-tag { display: none; }
+  .demo-tools { margin-top: 9px; justify-content: center; }
+  .pitch .demo-tools button { padding-inline: 10px; font-size: 12px; }
+  .transport { gap: 8px; padding: 13px 12px; }
+  .timecode { display: none; }
+  .timeline { margin-inline: 2px; }
+  .transport button:nth-last-child(2) { padding-inline: 11px !important; font-size: 13px; }
+  .keynote[data-scene="0"] .handset { animation-name: film-turn; animation-duration: 1.8s; }
+}
+@media (max-width: 360px) {
+  .transport { padding-inline: 8px; }
+  .transport button:nth-last-child(2) svg { display: none; }
+}
+@media (min-width: 601px) and (max-height: 590px) and (orientation: landscape) {
+  .keynote[data-live="false"] { --phone: min(32vw, 41vh); }
+  .presentation { padding-block: 12px 0; }
+  .transport { padding-block: 6px; }
+  .pitch p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keynote[data-live="false"] :is(.camera,.pitch) *, .keynote[data-live="false"] .camera *::after, .keynote .stage-light { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+}
+
+/* Keep the same daylight across the cuts. The sweep moves with the phone. */
+.keynote[data-scene="1"] .stage-light {
+  background: radial-gradient(ellipse at 75% 38%, white, transparent 62%);
+}
+.keynote[data-scene="2"] .theater, .keynote[data-scene="3"] .theater {
+  background-image: radial-gradient(ellipse at 77% 40%, white, transparent 57%),
+    linear-gradient(125deg, #cceaff, #f5fcff 69%, #e6f5ff);
+}
+.keynote[data-scene="2"] .stage-light {
+  background: linear-gradient(120deg,transparent 20%,white,transparent 60%);
+  animation: film-page 2s var(--ease) both;
+}
+.keynote[data-scene="4"] .theater, .keynote[data-scene="5"] .theater {
+  background-image: radial-gradient(ellipse at 72% 55%,#c7e8ff,transparent 57%),linear-gradient(145deg,#fff,#e9f7ff);
+}
+.memory-light {
+  position: absolute;
+  width: calc(var(--phone)*2.75);
+  max-width: none;
+  z-index: -1;
+  pointer-events: none;
+  animation: film-constellation 5s var(--ease) both;
+}
+.memory-light g { animation: film-stream 5s ease-in-out both; }
+.keynote[data-scene="5"] .memory-light { animation: film-focus 7s ease-in-out both; }
+@keyframes film-page { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes film-constellation { from { transform: scale(.25) rotate(-65deg); opacity: 0; } 52% { opacity: .86; } to { transform: scale(.98) rotate(14deg); opacity: .48; } }
+@keyframes film-stream { to { stroke-dashoffset: -90; } }
+@keyframes film-focus { from { opacity: .3; transform: rotate(-30deg) scale(1.08); } 47% { opacity: .8; } 63% { transform: rotate(55deg) scale(.39); opacity: 0; } to { transform: rotate(110deg) scale(1.3); opacity: .3; } }
+@media (min-width: 761px), (min-width: 601px) and (orientation: landscape) {
+  .keynote:is([data-scene="2"],[data-scene="3"]) .presentation { grid-template-columns: 49% 51%; padding-inline: 4%; }
+  .keynote:is([data-scene="2"],[data-scene="3"]) .camera { order: -1; }
+  .keynote:is([data-scene="2"],[data-scene="3"]) .pitch { padding-left: 10%; }
+  .keynote[data-scene="2"] .handset { animation: film-read 1.85s var(--ease) both; }
+  .keynote[data-scene="3"] .handset { animation: film-float 1.22s var(--ease) both; }
+  .keynote[data-scene="5"] .handset { animation: film-close 1.12s var(--ease) both; }
+}
+@keyframes film-read {
+  from { transform: translate3d(-15%,16%,0) rotateY(40deg) rotateZ(-15deg) scale(1.34); }
+  32% { transform: rotateY(7deg) rotateZ(-4deg); }
+  to { transform: none; }
+}
+@keyframes film-float {
+  from { transform: translate3d(0,6%,0) scale(.88); }
+  48% { transform: translate3d(0,-1%,0) rotateY(12deg) rotateZ(-4deg) scale(.96); }
+  to { transform: none; }
+}
+@keyframes film-close {
+  from { transform: rotateY(23deg) scale(1.25); }
+  22%,56% { transform: none; }
+  72% { transform: scale(.973); }
+  83% { transform: scale(1.022); }
+  to { transform: none; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 600px) {
+  .memory-light { width: calc(var(--phone)*2.1); }
+}
+
+@media (min-width: 601px) and (max-width: 760px) and (orientation: landscape) {
+  .keynote[data-live="true"] { --phone: 267px; }
+  .keynote[data-live="false"] { --phone: min(35vw, 41vh); }
+}
+@media (min-width: 761px) and (max-width: 815px) {
+  .keynote { --phone: 275px; }
+}
+@media (max-width: 760px) and (max-height: 720px) and (orientation: portrait) {
+  .keynote[data-live="true"] .presentation { gap: 4px; padding-top: 8px; }
+  .keynote[data-live="true"] .pitch { min-height: 110px; }
+  .keynote[data-live="true"] .pitch h2 { display: none; }
+}
+
+.share-remark { position: absolute; left: 5%; right: 5%; top: 76%; max-height: 18%; padding: 3%; overflow: auto; background: white; font-size: 3.8cqw; border-radius: 3cqw; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .pitch .demo-tools { gap: 8px; }
+  .pitch .demo-tools button { padding-inline: 9px; font-size: 12px; }
+}

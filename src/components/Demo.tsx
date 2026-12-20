@@ -1,151 +1,221 @@
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, BookOpen, ChevronRight, FileText, Globe, MessageCircle, Plus, RefreshCw, Sparkles } from 'lucide-react'
-import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import { GlassButton, GlassCard, GlassSwap } from '@/components/liquid-glass'
-import { GlassDialog, GlassDialogTrigger, GlassDialogContent, GlassDialogTitle, GlassDialogDescription, GlassDialogFooter, GlassDialogClose } from '@/components/liquid-glass/glass-dialog'
-import { GlassPopover, GlassPopoverTrigger, GlassPopoverContent, GlassPopoverTitle, GlassPopoverDescription, GlassPopoverClose } from '@/components/liquid-glass/glass-popover'
-import { GlassSearch } from '@/components/liquid-glass/glass-search'
-import { GlassInput } from '@/components/liquid-glass/glass-input'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowRight, Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { GlassButton } from '@/components/liquid-glass'
+import { prepareFilm } from './film/AppScreen'
+import Experience, { DemoTools, hint, type View } from './film/Experience'
+import { chapters, duration, scenes, type Memory } from './film/story'
+import { Mark, MemoryLight, shots, StatusBar } from './film/Shots'
 
-type Memory = { title: string; text: string; image: number; kind: string }
-const memories: Memory[] = [
-  { title: '海边徒步攻略', kind: '网页', image: 0, text: '从渔港沿着海岸步道向北，走约 15 分钟能看到红顶白塔。继续沿着石阶上坡，山顶有一片能看到整个海湾的草地。' },
-  { title: '日落拍摄笔记', kind: '笔记', image: 2, text: '上次在灯塔旁的草坡等日落，傍晚六点左右的光最柔和。下次提前半小时到，留点时间找角度，拍一张帆船经过灯塔的照片。' },
-  { title: '出发前的清单', kind: '笔记', image: 1, text: '带上相机、备用电池和一块擦镜布。拍日落时记得带小三脚架。海边风大，包里放一件薄外套。' },
-  { title: '海浪速写练习', kind: '网页', image: 3, text: '先用长线勾出浪的走向，再用短线画浪尖，给白色泡沫留出空白。远处的浪只要几笔就够了。' },
-]
-const examples = [
-  { question: '上次收藏的那个看日落的地方在哪？', answer: '在红顶白塔旁的草坡上。从渔港沿海岸步道向北走约 15 分钟就能到灯塔。你在笔记里写道，傍晚六点左右的光最柔和。', sources: [0, 1] },
-  { question: '去海边拍日落，记得带什么？', answer: '相机、备用电池、擦镜布，还有小三脚架。海边风大，别忘了薄外套。你还打算提前半小时到，等一艘帆船入镜。', sources: [2, 1] },
-  { question: '之前看的教程里，海浪怎么画？', answer: '先用长线画出海浪的走向，再用短线勾出浪尖。把白色泡沫的地方留白，远处的浪只画几笔就好。', sources: [3] },
-]
+const format = (seconds: number) => '0:' + Math.floor(seconds).toString().padStart(2, '0')
+const control = 'bg-white text-neutral-950 w-10 !px-0'
 
-function Thumb({ image }: { image: number }) {
-  return <span aria-hidden="true" className="thumb" style={{backgroundPosition: (image % 2 * 100) + '% ' + (image > 1 ? 100 : 0) + '%'}} />
-}
-
-function Citation({ memory }: { memory: Memory }) {
-  return <GlassPopover>
-    <GlassPopoverTrigger className="!pl-2 !pr-3 !text-sm">
-      <Thumb image={memory.image} />{memory.title}<ArrowUpRight />
-    </GlassPopoverTrigger>
-    <GlassPopoverContent>
-      <GlassPopoverTitle>{memory.title}</GlassPopoverTitle>
-      <GlassPopoverDescription>{memory.text}</GlassPopoverDescription>
-      <GlassPopoverClose className="mt-3 w-full">返回回答</GlassPopoverClose>
-    </GlassPopoverContent>
-  </GlassPopover>
-}
-
-function Recall() {
-  const [index, setIndex] = useState(0)
-  const example = examples[index]
-  return <div className="conversation">
-    <div className="dialogue" aria-live="polite" aria-atomic="true">
-      <GlassCard tint={0.8} blur={7} className="question rounded-full px-5 py-3">
-        <GlassSwap>{example.question}</GlassSwap>
-      </GlassCard>
-      <GlassCard tint={0.81} blur={10} className="answer rounded-[26px]">
-        <div className="signature"><Sparkles aria-hidden="true" fill="currentColor" />Memora
-          <small>引用了 {example.sources.length} 条记忆</small>
-        </div>
-        <p><GlassSwap>{example.answer}</GlassSwap></p>
-        <div className="citations">{example.sources.map(id => <Citation key={id} memory={memories[id]} />)}</div>
-      </GlassCard>
-    </div>
-    <GlassButton icon={<RefreshCw />} iconPosition="start" tint={0.82} onClick={() => setIndex((index + 1) % examples.length)}>换个问题</GlassButton>
-  </div>
-}
-
-function AddNote({ save }: {save: (text: string) => void}) {
-  const [text, setText] = useState('')
-  return <GlassDialog onOpenChange={open => { if (open) setText('') }}>
-    <GlassDialogTrigger icon={<Plus />} iconPosition="start" size="lg" tint={0.88}>添加</GlassDialogTrigger>
-    <GlassDialogContent>
-      <form method="dialog" className="flex flex-col gap-4" onSubmit={event => {
-        if (!text.trim()) return event.preventDefault()
-        save(text.trim())
-      }}>
-        <GlassDialogTitle>记下一个想法</GlassDialogTitle>
-        <GlassDialogDescription>仅保留在当前演示中，刷新后清空。</GlassDialogDescription>
-        <GlassInput aria-label="笔记内容" value={text} onValueChange={setText} required maxLength={120} placeholder="下次去海边，记得……" clearLabel="清空" />
-        <GlassDialogFooter>
-          <GlassDialogClose type="button">取消</GlassDialogClose>
-          <GlassDialogClose variant="solid" type="submit" disabled={!text.trim()}>保存</GlassDialogClose>
-        </GlassDialogFooter>
-      </form>
-    </GlassDialogContent>
-  </GlassDialog>
-}
-
-function Library({ items, save }: { items: Memory[]; save: (text: string) => void }) {
-  const [selected, select] = useState<Memory | null>(null)
-  const layers = ['网页', '笔记'].map(kind => ({
-    value: kind, label: kind, icon: kind === '网页' ? <Globe /> : <FileText />,
-    items: items.flatMap((item, i) => item.kind === kind
-      ? [{ value: String(i), label: item.title, keywords: [item.text] }] : []),
-  }))
-  return <div className="library">
-    <div className="library-tools">
-      <GlassSearch className="w-full" label="搜索记忆" placeholder="搜索记忆" empty="没有匹配的记忆" layers={layers}
-        onAction={item => select(items[Number(item.value)])} />
-      <AddNote save={save} />
-    </div>
-    <div className="library-list">
-      {items.map((item, i) =>
-        <GlassButton key={items.length - i} size="lg" className="w-full" tint={0.87} onClick={() => select(item)}>
-          <span className="memory-row"><Thumb image={item.image} /><strong>{item.title}</strong><small>{item.kind}</small><ChevronRight /></span>
-        </GlassButton>
-      )}
-    </div>
-    <GlassDialog open={!!selected} onOpenChange={open => { if (!open) select(null) }}>
-      <GlassDialogContent>
-        <GlassDialogTitle>{selected && memories.includes(selected) ? selected.title : '我的笔记'}</GlassDialogTitle>
-        <GlassDialogDescription className="break-all">{selected?.text}</GlassDialogDescription>
-        <GlassDialogFooter><GlassDialogClose>返回记忆库</GlassDialogClose></GlassDialogFooter>
-      </GlassDialogContent>
-    </GlassDialog>
-  </div>
-}
-
-const tabs = [
-  { value: 'chat', label: '回忆', icon: <MessageCircle /> },
-  { value: 'library', label: '记忆库', icon: <BookOpen /> },
-] as const
 
 export default function Demo() {
-  const [tab, setTab] = useState<'chat' | 'library'>('chat')
-  const [items, setItems] = useState(memories)
+  const stage = useRef<HTMLElement>(null)
+  const sound = useRef<HTMLAudioElement>(null)
+  const bar = useRef<HTMLInputElement>(null)
+  const timer = useRef<HTMLTimeElement>(null)
+  const clock = useRef(0)
+  const [scene, setScene] = useState(0)
+  const [paused, setPaused] = useState(true)
+  const [visible, setVisible] = useState(false)
+  const [audible, setAudible] = useState(false)
+  const [scrubbing, setScrubbing] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [view, setView] = useState<View>('chat')
+  const [notes, setNotes] = useState<Memory[]>([])
+  const [changed, setChanged] = useState(false)
+  const [revision, setRevision] = useState(0)
+  const live = scene === scenes.length
+  const playing = visible && !paused && !live && !scrubbing
+  const shot = scenes[scene]
+  const Screen = shots[scene]
+
+  // The seek bar, visual cuts and optional score share one clock. Only a cut
+  // rerenders the phone. Scrubbing can also reposition a paused shot.
+  const position = useCallback((at: number, seek = false) => {
+    const t = clock.current = Math.max(0, Math.min(at, duration))
+    const next = t === duration ? scenes.length : scenes.filter(s => s.at <= t).length - 1
+    setScene(next)
+    if (seek) {
+      if (t === duration) setScrubbing(false)
+      setRevision(v => v + 1)
+    }
+    if (bar.current) {
+      bar.current.value = String(t)
+      bar.current.style.setProperty('--position', t / duration * 100 + '%')
+    }
+    if (timer.current && timer.current.textContent !== format(t)) {
+      timer.current.textContent = format(t)
+      bar.current?.setAttribute('aria-valuetext', format(t) + ' / ' + format(duration))
+    }
+  }, [])
+
   useEffect(() => {
-    function followHash() {
-      if (location.hash === '#library' || location.hash === '#chat') {
-        setTab(location.hash === '#library' ? 'library' : 'chat')
-        document.getElementById('demo')?.scrollIntoView()
+    const root = stage.current!
+    prepareFilm()
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const follow = () => {
+      const id = location.hash
+      if (id === '#library' || id === '#chat') {
+        setView(id.slice(1) as View)
+        position(duration)
+        root.scrollIntoView({block: 'center'})
+      } else if (id === '#demo') {
+        root.scrollIntoView({block: 'center'})
       }
     }
-    followHash()
-    window.addEventListener('hashchange', followHash)
-    return () => window.removeEventListener('hashchange', followHash)
-  }, [])
-  function save(text: string) {
-    setItems(prev => [{title: text, text, kind: '笔记', image: 3}, ...prev])
+    if (motion.matches) position(duration)
+    else setPaused(false)
+    follow()
+    let onscreen = false
+    const update = () => setVisible(onscreen && !document.hidden)
+    const watcher = new IntersectionObserver(([entry]) => {
+      const height = Math.min(entry.boundingClientRect.height, window.innerHeight)
+      onscreen = entry.intersectionRect.height >= height * .52
+      update()
+    }, {threshold: Array.from({length: 21}, (_, i) => i / 20)})
+    watcher.observe(root)
+    document.addEventListener('visibilitychange', update)
+    window.addEventListener('hashchange', follow)
+    return () => {
+      watcher.disconnect()
+      document.removeEventListener('visibilitychange', update)
+      window.removeEventListener('hashchange', follow)
+    }
+  }, [position])
+
+  useLayoutEffect(() => {
+    if (!playing) return
+    let frame: number
+    const start = performance.now() - clock.current * 1000
+    function tick(now: number) {
+      position((now - start) / 1000)
+      if (clock.current < duration) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [playing, position, revision])
+
+  useLayoutEffect(() => {
+    if (!shot) return
+    const offset = (clock.current - shot.at) * 1000
+    for (const animation of stage.current!.getAnimations({subtree:true})) {
+      if (!('animationName' in animation) || !String(animation.animationName).startsWith('film-')) continue
+      animation.currentTime = offset
+      if (playing && offset < Number(animation.effect?.getComputedTiming().endTime)) animation.play()
+      else animation.pause()
+    }
+  }, [shot, playing, revision])
+
+  useEffect(() => {
+    const player = sound.current!
+    if (!playing || !audible) {
+      player.pause()
+      return
+    }
+    const sync = () => { player.currentTime = clock.current }
+    if (player.readyState) sync()
+    else player.addEventListener('loadedmetadata', sync, {once: true})
+    player.play().catch(error => { if (error.name !== 'AbortError') setAudible(false) })
+    return () => {
+      player.removeEventListener('loadedmetadata', sync)
+      player.pause()
+    }
+  }, [playing, audible, revision])
+
+  useEffect(() => {
+    if (!expanded) return
+    const scroll = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const exit = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented && !stage.current?.querySelector('[role="dialog"]')) setExpanded(false)
+    }
+    window.addEventListener('keydown', exit)
+    return () => {
+      document.body.style.overflow = scroll
+      window.removeEventListener('keydown', exit)
+    }
+  }, [expanded])
+
+  function replay(at = 0) {
+    setView('chat')
+    position(at, true)
+    setPaused(false)
+    if (!visible) stage.current?.scrollIntoView({block:'center'})
   }
-  return <section className="frame" id="demo" aria-label="记忆海互动演示">
-    <picture><source media="(max-width: 780px)" srcSet="/images/coast-mobile.webp" /><img className="coast" alt="" fetchPriority="high" width="1920" height="819" src="/images/coast.webp" /></picture>
-    <div className="preview">
-      {tab === 'chat' ? <Recall /> : <Library items={items} save={save} />}
-      <GlassCard className="rounded-full p-1">
-        <SegmentedControl aria-label="体验记忆海" value={tab} onValueChange={next => next && setTab(next)}
-          className="flex gap-1">
-          {tabs.map(({value, label, icon}) =>
-            <SegmentedControlItem key={value} value={value}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold text-neutral-600 aria-checked:bg-white aria-checked:text-neutral-950 focus-visible:ring-2 focus-visible:ring-blue-500 [&_svg]:size-4">
-              {icon}{label}
-            </SegmentedControlItem>
-          )}
-        </SegmentedControl>
-      </GlassCard>
+  function enter() {
+    setView((['article','summary-c','preference'] as const)[shot.chapter])
+    position(duration, true)
+  }
+  function save(text: string) {
+    setNotes(prev => [{title: text, text, kind: '笔记'}, ...prev])
+  }
+
+  return <section id="demo" ref={stage} aria-label="记忆海产品短片与互动演示" data-expanded={expanded}
+    className="frame keynote" data-live={live} data-scene={scene}>
+    <audio ref={sound} src="/images/undertow.mp3" preload="none" />
+    <div className="theater">
+      <div className="stage-light" key={'light'+scene} aria-hidden="true" />
+      <div className="presentation">
+        <div className="pitch" aria-live="polite">
+          <div className="shot-tag"><Mark />{live ? '互动体验' : <>0{shot.chapter+1} / 03 <span>{chapters[shot.chapter].tag}</span></>}</div>
+          <h2 key={'title'+scene}>
+            <span>{live ? '现在，' : shot.title[0]}</span>
+            <span>{live ? '换你试试。' : shot.title[1]}</span>
+          </h2>
+          <p key={'caption'+scene}>{live ? hint(view) + '\n离线示例，仅演示部分操作。' : shot.text}</p>
+          {live ? <DemoTools view={view} navigate={setView} changed={changed} /> :
+            <div className="chapter-picker" role="group" aria-label="跳到场景">
+              {chapters.map((chapter,i) => <GlassButton size="sm" material="tinted" key={chapter.at}
+                className={shot.chapter===i ? 'bg-sky-100 text-sky-900' : 'bg-white text-slate-600'}
+                aria-current={shot.chapter===i?'step':undefined} onClick={()=>replay(chapter.at)}>
+                {chapter.label}
+              </GlassButton>)}
+            </div>}
+        </div>
+        <div className="camera">
+          {shot?.chapter === 2 && <MemoryLight key={'orbit'+scene} />}
+          <div className="handset" key={scene} aria-hidden={!live}>
+            <i className="side-switch" /><i className="side-volume" />
+            <div className="display">
+              <StatusBar />
+              {live ? <Experience {...{view,notes,save,changed}} confirm={setChanged} navigate={setView} />
+                : <div className="take" inert><Screen /></div>}
+              <i className="gesture" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="transport" role="group" aria-label="播放控制">
+        {live ? <GlassButton material="tinted" className="bg-white text-neutral-950" icon={<RotateCcw />} iconPosition="start" onClick={()=>replay()}>重播短片</GlassButton> :
+          <>
+            <GlassButton material="tinted" className={control} icon={playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+              aria-label={playing ? '暂停' : '播放'} onClick={() => {
+                if (!visible) stage.current?.scrollIntoView({block: 'center'})
+                setPaused(playing)
+              }} />
+            <GlassButton material="tinted" className={control} icon={audible ? <Volume2 /> : <VolumeX />}
+              aria-label={audible ? '关闭音乐' : '开启音乐'} aria-pressed={audible} onClick={() => setAudible(!audible)} />
+            <div className="timeline">
+              <input type="range" aria-label="播放进度" min="0" max={duration} step="0.01" defaultValue="0" ref={bar}
+                onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setScrubbing(true) }}
+                onLostPointerCapture={() => setScrubbing(false)}
+                onChange={e => position(e.currentTarget.valueAsNumber, true)}
+                onKeyDown={e => {
+                  if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+                    e.preventDefault()
+                    position(clock.current + (e.key === 'ArrowRight' ? 1 : -1), true)
+                  }
+                }} />
+              {chapters.slice(1).map(s => <i key={s.at} style={{left:s.at/duration*100+'%'}} />)}
+            </div>
+            <span className="timecode"><time ref={timer}>0:00</time> / {format(duration)}</span>
+            <GlassButton material="tinted" className="bg-white text-neutral-950 !px-4" icon={<ArrowRight />} onClick={enter}>直接体验</GlassButton>
+          </>}
+        <GlassButton material="tinted" className={control} icon={expanded ? <Minimize /> : <Maximize />}
+          aria-label={expanded ? '退出全屏' : '全屏播放'} onClick={() => setExpanded(!expanded)} />
+      </div>
     </div>
-    <small className="caption">示例体验</small>
   </section>
 }

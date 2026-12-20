@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./keynote.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -26,39 +27,6 @@ h1 svg { position: absolute; width: 108%; left: -1%; top: 95%; }
 .hero p { margin: 29px auto 30px; font-size: clamp(17px, 1.35vw, 21px); color: #424345; line-height: 1.65; }
 .action-row { gap: 10px; justify-content: center; }
 
-#demo {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: clamp(510px, 39vw, 580px);
-  padding: 44px 0;
-  border-radius: 22px;
-  background: #75c7f2;
-}
-.coast { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; z-index: -1; }
-.preview { display: flex; flex-direction: column; align-items: center; gap: 26px; width: min(570px, 94%); }
-.conversation, .dialogue, .library { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-.conversation, .library { min-height: 360px; justify-content: center; }
-.conversation { align-items: flex-start; }
-.question { align-self: flex-end; font-size: 17px; font-weight: 500; }
-.answer { width: min(500px, 94%); padding: 21px 25px 23px; }
-.signature, .citations, .library-tools, .memory-row { display: flex; align-items: center; gap: 10px; }
-.signature { font: bold 19px Arial, sans-serif; letter-spacing: -.6px; }
-.signature svg { color: #0678f3; width: 22px; }
-.signature small, .memory-row small { margin-left: auto; color: #465b69; letter-spacing: 0; line-height: 1.5; font-size: 13px; font-weight: 500; }
-.answer p { margin: 12px 0 17px; font-size: 17px; line-height: 1.75; text-wrap: pretty; }
-.citations { flex-wrap: wrap; gap: 8px; }
-.thumb { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: url(/images/ocean/travel.webp) center / 200% auto; }
-.caption { position: absolute; right: 22px; bottom: 18px; font-size: 13px; color: white; text-shadow: 0 1px 4px #00374b; }
-.library { max-width: 480px; gap: 12px; }
-.library-tools { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,1fr) auto; }
-.library-list { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; padding: 10px; margin: -6px -10px; scrollbar-width: none; }
-/* Five rows fit. The glass canvases extend past their buttons and would trigger scrolling earlier. */
-.library-list:has(> button:nth-of-type(6)) { max-height: 308px; overflow-y: auto; }
-.library-list::-webkit-scrollbar { display: none; }
-.memory-row { width: 100%; min-width: 0; }
-.memory-row strong { overflow: hidden; text-overflow: ellipsis; }
 :is(#guide-title, #faq-title, #download-title) { font-size: clamp(36px, 3.6vw, 55px); letter-spacing: 0; }
 #guide { padding: 116px 0; text-align: center; }
 #guide ol { display: grid; grid-template-columns: repeat(3,1fr); margin: 56px auto 0; gap: 5%; max-width: 1060px; }
@@ -75,9 +43,6 @@ footer .brand { margin-right: auto; color: #101011; }
 
 @media (max-width: 1050px) {
   .frame { width: 94%; }
-  #demo { min-height: 480px; padding: 34px 0; }
-  .coast { object-fit: fill; }
-  .preview { width: min(520px, 68%); }
   #faq { padding: 56px 6%; grid-template-columns: 1fr 2fr; }
   #guide ol { gap: 3%; }
 }
@@ -92,10 +57,6 @@ footer .brand { margin-right: auto; color: #101011; }
   h1 { font-size: 10vw; }
   .hero p span { display: block; }
   .hero p { font-size: 16px; max-width: 23em; margin-block: 22px 24px; }
-  .preview { width: min(510px, 90%); }
-  .coast { object-fit: cover; object-position: center top; }
-  #demo { padding-top: min(32vw, 222px); }
-  .answer { width: 100%; }
   #faq { grid-template-columns: minmax(0,1fr); gap: 26px; padding: 44px 5%; }
   #guide, #download { padding: 74px 0; }
   #guide ol { grid-template-columns: 1fr; max-width: 510px; gap: 32px; margin: 36px auto 0; }
@@ -112,25 +73,9 @@ footer .brand { margin-right: auto; color: #101011; }
 @media (max-width: 560px) {
   .hero p { font-size: 15px; }
   .hero .action-row a, #download .action-row a { padding-inline: 16px; font-size: 14px; }
-  #demo { border-radius: 18px; padding: max(143px, 34vw) 0 30px; }
-  .coast { object-fit: fill; }
-  .preview { width: 93%; gap: 20px; }
-  .question { font-size: 14px; padding-inline: 15px; }
-  .answer { padding: 17px 16px; }
-  .signature { font-size: 17px; }
-  .signature small { font-size: 12px; }
-  .answer p { font-size: 15px; margin: 10px 0 13px; }
-  .citations button { flex: 1; min-width: 0; }
-  .citations { flex-wrap: nowrap; }
-  .citations button > span { font-size: 12px; gap: 5px; }
-  .thumb { width: 26px; height: 26px; }
-  .caption { bottom: 8px; right: 12px; font-size: 11px; }
   #guide.frame { width: 90%; }
 }
 @media (max-width: 385px) {
   .header-actions > a, #download .action-row a { padding-inline: 11px; font-size: 13px; }
-  .citations svg { display: none; }
-  .citations .thumb { width: 21px; height: 21px; }
   footer { gap: 10px; font-size: 12px; }
 }
-#demo picture { position: absolute; inset: 0; z-index: -1; border-radius: inherit; }
