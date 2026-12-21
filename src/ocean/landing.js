@@ -46,7 +46,10 @@
       if (!response.ok) throw Error('manifest');
       const r=await response.json();
       if (!/^\d+\.\d+\.\d+$/.test(r.version)) throw Error('version');
-      if (r.serverUrl?.startsWith('https://api.memora.wang/downloads/android/releases/')) primary.href=r.serverUrl;
+      if (
+        r.serverUrl?.startsWith('https://dl.memora.wang/downloads/android/releases/') ||
+        r.serverUrl?.startsWith('https://api.memora.wang/downloads/android/releases/')
+      ) primary.href = r.serverUrl;
       if (r.githubUrl?.startsWith('https://github.com/JasonZhang453625/memora/releases/')) backup.href=r.githubUrl;
       meta.textContent='Android · v'+r.version+(Number.isFinite(r.size)?' · '+(r.size/1048576).toFixed(1)+' MB':'');
     } catch {

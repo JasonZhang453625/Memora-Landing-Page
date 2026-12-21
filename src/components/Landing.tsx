@@ -51,6 +51,7 @@ function Header() {
 
 const manifest = 'https://api.memora.wang/downloads/android/latest.json'
 const domestic = 'https://api.memora.wang/downloads/android/'
+const cdnReleases = 'https://dl.memora.wang/downloads/android/releases/'
 const github = 'https://github.com/JasonZhang453625/memora/releases/'
 
 function Download({ fallbackVersion }: { fallbackVersion: string }) {
@@ -66,7 +67,11 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
         setRelease(prev => ({
           version: data.version,
           size: Number.isFinite(data.size) ? ' · ' + (data.size / 1048576).toFixed(1) + ' MB' : '',
-          primary: data.serverUrl?.startsWith(domestic + 'releases/') ? data.serverUrl : prev.primary,
+          primary:
+            data.serverUrl?.startsWith(cdnReleases) ||
+            data.serverUrl?.startsWith(domestic + 'releases/')
+              ? data.serverUrl
+              : prev.primary,
           backup: data.githubUrl?.startsWith(github + 'download/') ? data.githubUrl : prev.backup,
         }))
       })
