@@ -137,7 +137,7 @@ export default function Landing({ fallbackVersion }: { fallbackVersion: string }
     </main>
     <footer className="frame">
       <Brand />
-      <a href="#guide">使用指南</a><a href="/privacy/">隐私政策</a>
+      <a href="#guide">使用指南</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户协议</a>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026029201号</a>
     </footer>
   </>

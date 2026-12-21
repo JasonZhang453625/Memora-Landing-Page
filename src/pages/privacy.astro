@@ -7,24 +7,33 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="记忆海 Memora 隐私政策与 Hosted AI 数据保留说明" />
+    <meta name="description" content="记忆海 Memora 隐私政策、个人信息收集清单、系统权限说明与第三方服务共享清单" />
     <link rel="icon" type="image/png" href="/images/memora-icon.png" />
     <title>隐私政策 · 记忆海 Memora</title>
     <style>
       body { min-height: 100vh; background: #f4f8fb; color: #10273f; }
-      .privacy-shell { width: min(820px, calc(100vw - 32px)); margin: 0 auto; padding: 44px 0 72px; }
-      .privacy-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 34px; }
+      .privacy-shell { width: min(920px, calc(100vw - 32px)); margin: 0 auto; padding: 44px 0 72px; }
+      .privacy-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 34px; flex-wrap: wrap; }
       .privacy-brand { display: flex; align-items: center; gap: 11px; color: #10273f; font-weight: 800; text-decoration: none; }
       .privacy-brand img { width: 38px; height: 38px; border-radius: 11px; }
-      .privacy-back { color: #0079c1; font-weight: 700; text-decoration: none; }
+      .privacy-links { display: flex; align-items: center; gap: 18px; }
+      .privacy-back { color: #0079c1; font-weight: 700; text-decoration: none; font-size: 14px; }
       .privacy-card { padding: clamp(24px, 5vw, 52px); border: 1px solid rgba(16,39,63,.12); border-radius: 24px; background: rgba(255,255,255,.94); box-shadow: 0 24px 70px rgba(16,39,63,.09); }
-      h1 { margin: 0 0 8px; font-size: clamp(32px, 6vw, 48px); letter-spacing: -.04em; }
-      .updated { margin-bottom: 34px; color: rgba(16,39,63,.58); font-size: 13px; }
-      h2 { margin: 34px 0 12px; font-size: 21px; }
-      p, li { color: rgba(16,39,63,.78); font-size: 15px; line-height: 1.85; }
-      ul { display: grid; gap: 8px; padding-left: 22px; }
-      .notice { margin: 24px 0; padding: 16px 18px; border-left: 4px solid #00aeef; border-radius: 12px; background: rgba(0,174,239,.08); }
-      code { padding: 2px 6px; border-radius: 6px; background: rgba(16,39,63,.07); font-size: .9em; }
+      h1 { margin: 0 0 8px; font-size: clamp(30px, 5.5vw, 46px); letter-spacing: -.04em; }
+      .updated { margin-bottom: 30px; color: rgba(16,39,63,.58); font-size: 13px; }
+      h2 { margin: 34px 0 12px; font-size: 20px; }
+      h3 { margin: 20px 0 8px; font-size: 16px; color: #10273f; }
+      p, li { color: rgba(16,39,63,.82); font-size: 15px; line-height: 1.85; }
+      ul, ol { display: grid; gap: 8px; padding-left: 22px; }
+      .notice { margin: 22px 0; padding: 16px 18px; border-left: 4px solid #00aeef; border-radius: 12px; background: rgba(0,174,239,.08); }
+      code { padding: 2px 6px; border-radius: 6px; background: rgba(16,39,63,.07); font-size: .88em; }
+      .table-wrap { width: 100%; overflow-x: auto; margin: 14px 0 20px; border: 1px solid rgba(16,39,63,.12); border-radius: 12px; }
+      table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13.5px; line-height: 1.6; }
+      th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid rgba(16,39,63,.09); vertical-align: top; }
+      th { background: rgba(16,39,63,.04); color: #10273f; font-weight: 700; white-space: nowrap; }
+      tr:last-child td { border-bottom: none; }
+      .footer-meta { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(16,39,63,.1); font-size: 13px; color: rgba(16,39,63,.62); display: flex; flex-wrap: wrap; gap: 16px; }
+      .footer-meta a { color: #0079c1; text-decoration: none; }
       @media (max-width: 560px) { .privacy-shell { padding-top: 24px; } .privacy-card { border-radius: 18px; } }
     </style>
   </head>
@@ -32,46 +41,254 @@ import '../styles/global.css';
     <main class="privacy-shell">
       <nav class="privacy-nav" aria-label="隐私政策导航">
         <a class="privacy-brand" href="/"><img src="/images/memora-icon.png" alt="" />记忆海 Memora</a>
-        <a class="privacy-back" href="/">返回首页</a>
+        <div class="privacy-links">
+          <a class="privacy-back" href="/terms/">用户协议</a>
+          <a class="privacy-back" href="/">返回首页</a>
+        </div>
       </nav>
 
       <article class="privacy-card">
         <h1>隐私政策</h1>
-        <div class="updated">最近更新：2026 年 12 月 21 日</div>
+        <div class="updated">生效与最近更新日期：2026 年 12 月 21 日 · 政策版本：2026-12-21</div>
 
         <div class="notice">
-          记忆海以设备本地存储为主。账号同步和 AI 处理分别运行。即使未开启同步，登录后的 AI 任务也会将所需内容发送到记忆海后端。
+          <strong>核心原则：</strong>记忆海（Memora）以设备本地存储为主。在您首次启动并主动同意本政策前，我们不会发起联网请求、不会读取剪贴板、也不会收集任何个人信息。即使您选择「暂不同意（仅本地浏览）」，仍可在本机保存与浏览内容。
         </div>
 
-        <h2>1. 本地数据</h2>
-        <p>记忆、文件夹、本地索引、聊天线程、聊天消息和附件主要保存在您的设备中。开启账号同步后，记忆、文件夹、筛选组、应用设置以及聊天线程和聊天消息会同步至您的账号云端。</p>
-
-        <h2>2. AI 模型与旧版密钥</h2>
-        <p>从 2.7.0 起，登录后可在「设置 → AI 模型」中选择对话、摘要和识图模型。客户端不再支持自带密钥（BYOK）直连模型服务商。旧版导出的备份可能含有密钥，请妥善保管。新版导入时会忽略这些密钥。</p>
-
-        <h2>3. Hosted AI 与 Agent</h2>
-        <p>登录后，待处理的知识化任务可能自动继续。生成摘要、识图、对话或联网搜索时，任务所需的文章正文、图片、问题、近期对话上下文、附件或知识片段会发送到记忆海后端，并按需转交给模型或搜索服务商。</p>
+        <h2>1. 引言与运营联系信息</h2>
+        <p>本政策依据《中华人民共和国个人信息保护法》《中华人民共和国数据安全法》《中华人民共和国网络安全法》及《信息安全技术 个人信息安全规范》（GB/T 35273）制定，用于说明「记忆海 Memora」App（Android 客户端）及官网（<code>https://memora.wang</code>）如何收集、使用、存储、保护和删除您的个人信息。</p>
         <ul>
-          <li>运行期间，输入、检查点、事件和工具数据采用服务器端应用加密保存，以支持排队、断线重连和进程恢复。</li>
-          <li>运行结束后，后端会移除请求正文、检查点和临时工具内容，只保留精简请求元信息及加密的最终结果和事件。</li>
-          <li>这些内容不是端到端加密：后端必须在执行 Agent 或向您返回结果时解密处理。</li>
+          <li><strong>官网地址：</strong><code>https://memora.wang</code></li>
+          <li><strong>隐私与投诉联系邮箱：</strong><a href="mailto:support@memora.wang">support@memora.wang</a></li>
+          <li><strong>产品内反馈通道：</strong>登录或使用时可通过「设置 → 账号 / 反馈」提交问题</li>
+          <li><strong>响应时限：</strong>我们承诺在收到您的个人信息查询、更正、删除、注销或投诉请求后的 <strong>15 个工作日</strong>内完成核验与答复。</li>
         </ul>
 
-        <h2>4. 保留期限</h2>
-        <p>已完成、失败或取消的 Hosted AI durable run 及其级联事件最长保留 7 天，服务器每天执行清理。安全审计、配额和不含正文的运行元信息可能依照安全与运营要求按各自期限保留。</p>
-
-        <h2>5. 删除</h2>
+        <h2>2. 基本业务功能与扩展业务功能</h2>
+        <p>我们遵循「合法、正当、必要和诚信」原则，将功能严格划分为两类：</p>
         <ul>
-          <li>在 App 中删除对话，会立即删除设备上的线程、消息和附件，并请求删除该对话关联的 Hosted AI run。</li>
-          <li>若设备离线或请求暂时失败，App 会保留不含正文的删除任务并在恢复网络、重新登录或下次启动后重试。</li>
-          <li>您可随时在 App 中「设置 → 账号 → 注销账号」自助注销账号。删除账号会立即删除该账号的设备、会话、同步数据、Hosted AI runs 和相关级联数据，仅保留不含个人身份信息的匿名安全审计记录（或依法必须保留的安全记录）。</li>
+          <li><strong>基本业务功能（无须注册、仅本机运行）：</strong>在您的设备上创建、导入、分类、浏览和关键词检索网页、笔记、文件与记忆。该功能不强制登录，不向服务器上传内容。</li>
+          <li><strong>扩展业务功能（需您主动登录/开启并授权）：</strong>
+            <ul>
+              <li>邮箱验证码账号登录与多设备管理；</li>
+              <li>云端账号同步（记忆、文件夹、筛选组、应用设置及聊天线程与聊天消息）；</li>
+              <li>Hosted AI 对话、文章摘要、图片理解与联网搜索（由记忆海后端代理调用上游模型/搜索服务）；</li>
+              <li>主动开启后的前台剪贴板链接快速收藏检测；</li>
+              <li>（仅官网/GitHub 直装版）应用内版本检查与更新下载。</li>
+            </ul>
+          </li>
         </ul>
 
-        <h2>6. 账号同步</h2>
-        <p>账号同步通过 HTTPS 传输记忆、文件夹、筛选组、设置以及聊天线程和聊天消息。同步数据目前不是端到端加密，数据库管理员在严格授权和审计边界下具有技术访问能力。</p>
+        <h2>3. 已收集个人信息清单</h2>
+        <p>我们仅在对应扩展业务场景中收集以下最小必要信息：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>信息类型</th>
+                <th>业务场景</th>
+                <th>收集方式</th>
+                <th>存储位置</th>
+                <th>保存期限</th>
+                <th>是否必需</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>电子邮箱地址</td>
+                <td>账号注册、验证码登录与通知</td>
+                <td>用户主动输入</td>
+                <td>中国大陆境内服务器（数据库）</td>
+                <td>账号存续期间；注销后删除</td>
+                <td>仅登录功能必需</td>
+              </tr>
+              <tr>
+                <td>账号昵称（选填）</td>
+                <td>界面展示与多设备区分</td>
+                <td>用户主动填写</td>
+                <td>中国大陆境内服务器（数据库）</td>
+                <td>账号存续期间；注销后删除</td>
+                <td>否</td>
+              </tr>
+              <tr>
+                <td>设备名称、操作系统类型、App 版本号</td>
+                <td>登录设备管理、异常会话撤销</td>
+                <td>登录验证时自动采集</td>
+                <td>中国大陆境内服务器（数据库）</td>
+                <td>会话/设备存续期间；注销后删除</td>
+                <td>仅登录功能必需</td>
+              </tr>
+              <tr>
+                <td>登录凭证（Access / Refresh Token）</td>
+                <td>维持登录态与同步鉴权</td>
+                <td>服务端签发</td>
+                <td>本机 Android Keystore 加密存储；服务端仅存加盐哈希</td>
+                <td>Access 15 分钟 / Refresh 30 天，退出或注销即失效</td>
+                <td>仅登录功能必需</td>
+              </tr>
+              <tr>
+                <td>用户同步数据（记忆、文件夹、筛选组、设置、聊天线程与消息）</td>
+                <td>多设备云端同步</td>
+                <td>用户开启同步后主动/自动同步</td>
+                <td>中国大陆境内服务器（PostgreSQL 数据库）</td>
+                <td>账号存续期间；删除或注销后清理</td>
+                <td>仅云同步功能必需</td>
+              </tr>
+              <tr>
+                <td>AI 任务输入（文章正文、图片、附件、对话提问与近期上下文）</td>
+                <td>用户触发摘要、识图、对话、联网搜索</td>
+                <td>用户主动发起任务时上传</td>
+                <td>中国大陆境内服务器（运行期应用加密保存）</td>
+                <td>任务结束后清除请求正文，加密结果与事件最长保留 7 天</td>
+                <td>仅 Hosted AI 功能必需</td>
+              </tr>
+              <tr>
+                <td>剪贴板文本（仅检查 URL）</td>
+                <td>快速识别并提示收藏网页链接</td>
+                <td>用户<strong>手动开启</strong>开关后在前台读取</td>
+                <td>仅本机内存即时解析，不上传、不持久化</td>
+                <td>不保留</td>
+                <td>否（默认关闭）</td>
+              </tr>
+              <tr>
+                <td>主动提交的诊断日志</td>
+                <td>排查客户端崩溃或异常</td>
+                <td>用户手动点击提交并脱敏</td>
+                <td>中国大陆境内服务器（数据库）</td>
+                <td>按安全与运维期限清理</td>
+                <td>否</td>
+              </tr>
+              <tr>
+                <td>IP 地址哈希与 User-Agent 哈希</td>
+                <td>防暴力破解、限流与安全审计</td>
+                <td>访问 API 时服务端单向哈希</td>
+                <td>中国大陆境内服务器（安全审计表）</td>
+                <td>最长 180 天</td>
+                <td>服务端安全必需</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <h2>7. 联系与变更</h2>
-        <p>我们会在数据用途、保留期限或第三方处理方式发生实质变化时更新本页面和生效日期。隐私或数据删除问题可通过产品内反馈渠道联系我们。</p>
+        <h2>4. 系统权限申请与使用说明</h2>
+        <p>我们严格遵循「用时申请、拒绝不影响基础功能」的原则：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>权限名称</th>
+                <th>对应系统权限</th>
+                <th>申请时机与用途</th>
+                <th>拒绝后影响</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>网络访问</td>
+                <td><code>android.permission.INTERNET</code></td>
+                <td>用户同意隐私政策后，用于账号登录、云同步、Hosted AI 与联网搜索</td>
+                <td>仅影响联网功能，本地保存与浏览不受影响</td>
+              </tr>
+              <tr>
+                <td>读取剪贴板</td>
+                <td>系统剪贴板 API（非危险权限）</td>
+                <td><strong>默认关闭</strong>；仅在您于「设置 → 其他」中确认用途说明并手动开启后，于前台检测复制的网页链接</td>
+                <td>不影响任何功能，仍可手动粘贴保存</td>
+              </tr>
+              <tr>
+                <td>文件与图片选择</td>
+                <td>通过系统 SAF/选择器（不申请全盘存储读写权限）</td>
+                <td>仅在您主动导入备份、上传附件或识图时调起系统文件选择器</td>
+                <td>仅无法导入对应文件</td>
+              </tr>
+              <tr>
+                <td>安装应用（仅直装版）</td>
+                <td><code>REQUEST_INSTALL_PACKAGES</code></td>
+                <td><strong>仅官网/GitHub 直装版</strong>用于用户手动确认后安装官方签名的更新包；<strong>应用商店分发版已彻底移除该权限</strong></td>
+                <td>仅无法在 App 内直接覆盖安装更新</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>我们不申请的敏感权限：</strong>通讯录、短信、通话记录、精确定位/粗略定位、麦克风、相机（仅调系统选择器）、读取应用列表、悬浮窗、自启动或后台常驻保活权限。</p>
+
+        <h2>5. 第三方信息共享与 SDK 清单</h2>
+        <p><strong>客户端第三方 SDK 声明：</strong>记忆海 Android 客户端<strong>未集成任何第三方统计分析、广告推荐、消息推送、定位追踪或第三方社交登录 SDK</strong>，不存在第三方 SDK 静默收集设备标识符（如 IMEI、OAID、MAC、IMSI）的情况。</p>
+        <p><strong>服务端委托处理与共享清单：</strong>我们不会向任何无关第三方出售、出租或共享您的个人信息。仅当您主动发起 Hosted AI 对话、摘要、识图或联网搜索时，记忆海后端才会将完成该次任务所需的最小内容，通过加密通道（HTTPS）转交给对应的模型或搜索服务提供方：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>服务名称</th>
+                <th>服务商类型</th>
+                <th>处理目的</th>
+                <th>涉及信息类型</th>
+                <th>处理方式与保护</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DeepSeek API</td>
+                <td>大语言模型服务商</td>
+                <td>用户主动触发的 AI 对话、摘要生成</td>
+                <td>任务所需文本提问、文章正文或上下文片段</td>
+                <td>仅服务端 HTTPS 代理转发，客户端不直连、不含任何密钥</td>
+              </tr>
+              <tr>
+                <td>SenseNova（商汤日日新）</td>
+                <td>多模态模型服务商</td>
+                <td>用户主动触发的图片理解与 OCR 摘要</td>
+                <td>用户选定上传的图片与说明指令</td>
+                <td>仅服务端 HTTPS 代理转发，不附带用户账号邮箱/ID</td>
+              </tr>
+              <tr>
+                <td>Xiaomi MiMo</td>
+                <td>多模态/推理模型服务商</td>
+                <td>用户主动选择的模型对话与图片理解</td>
+                <td>任务所需文本或用户选定上传的图片</td>
+                <td>仅服务端 HTTPS 代理转发，不附带用户账号邮箱/ID</td>
+              </tr>
+              <tr>
+                <td>Tavily Search</td>
+                <td>联网检索服务商</td>
+                <td>用户主动开启联网搜索时的网页检索</td>
+                <td>经筛选的检索关键词（不包含个人私密证据附件）</td>
+                <td>仅服务端 HTTPS 调用，受用户显式开关控制</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>6. 数据存储、安全保护与保留期限</h2>
+        <ul>
+          <li><strong>存储地点：</strong>账号数据、同步数据及安全审计记录存储于中华人民共和国大陆境内的云服务器（PostgreSQL 数据库，启用 TLS 加密连接）。</li>
+          <li><strong>本地安全：</strong>本机登录凭证（Access Token / Refresh Token）采用 Android Keystore（AES-256-GCM）保护的加密存储箱保存；应用已禁用 Android 自动云备份（<code>android:allowBackup="false"</code>）。</li>
+          <li><strong>传输与服务端安全：</strong>全站强制 HTTPS/TLS 传输（禁用明文 HTTP），上游供应商密钥与 AI 运行态输入/结果均使用 AES-256-GCM 加密存储，日志经过严格脱敏过滤。</li>
+          <li><strong>同步加密说明：</strong>账号同步数据通过 HTTPS 加密传输，但目前不是端到端加密（E2EE），以便云端检索与多设备协同；受授权边界约束。</li>
+          <li><strong>保留期限：</strong>已完成、失败或取消的 Hosted AI durable run 及其级联事件最长保留 <strong>7 天</strong>，服务器每天自动清理；账号主体数据在账号存续期间保留，注销后立即删除。</li>
+        </ul>
+
+        <h2>7. 您的个人信息权利</h2>
+        <ul>
+          <li><strong>查询与更正：</strong>您可在「设置 → 账号」查看邮箱与昵称并随时修改昵称，也可在本地随时编辑所有记忆与笔记。</li>
+          <li><strong>导出副本：</strong>您可在「设置 → 其他 → 数据」随时将本机全部记忆与配置导出为 JSON 备份文件。</li>
+          <li><strong>删除内容：</strong>在 App 中删除对话或记忆，会立即删除设备记录并请求删除关联的云端同步项与 Hosted AI run；离线时将在恢复网络后自动重试。</li>
+          <li><strong>撤回同意与关闭功能：</strong>您可在「设置 → 隐私、协议与关于」随时查看隐私政策、撤回隐私同意（退回仅本地浏览模式），也可随时在「设置 → 账号」关闭云同步，在「设置 → 其他」关闭剪贴板检测。</li>
+          <li><strong>自助注销账号：</strong>您可随时在 App 中「<strong>设置 → 账号 → 注销账号</strong>」，输入当前邮箱确认后立即永久注销。注销将级联删除该账号的设备、会话、同步数据、Hosted AI runs 与关联记录，仅保留不含个人身份信息的匿名安全审计日志。</li>
+        </ul>
+
+        <h2>8. 未成年人保护</h2>
+        <p>我们高度重视未成年人个人信息保护。若您为未满 18 周岁的未成年人，请在父母或其他监护人陪同与指导下阅读本政策及《用户服务协议》；若您为未满 14 周岁的儿童，须在征得监护人明确同意后方可使用登录、云同步或 AI 服务。如监护人发现我们在未经同意的情况下收集了儿童信息，请通过 <a href="mailto:support@memora.wang">support@memora.wang</a> 联系我们，我们将核实后及时删除。</p>
+
+        <h2>9. 政策更新与生效</h2>
+        <p>当数据用途、收集范围、保留期限或第三方服务商发生实质变更时，我们将更新本政策及生效日期，并在 App 内通过显著方式重新提示您阅读与同意。</p>
+
+        <div class="footer-meta">
+          <span>© 2026 记忆海 Memora</span>
+          <a href="/terms/">用户服务协议</a>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026029201号</a>
+          <span>联系：<a href="mailto:support@memora.wang">support@memora.wang</a></span>
+        </div>
       </article>
     </main>
   </body>
