@@ -20,7 +20,7 @@ const questions = [
   ['记忆会上传到云端吗？', '记忆默认保存在设备上。开启同步后，记忆会同步到账号。使用 AI 功能时，即使关闭了同步，处理任务所需的内容也会发送到后端。'],
   ['忘了标题，怎么找回收藏？', '在「记忆」里试试关键词或标签。如果只记得一个细节，可以到「回忆」里描述它，AI 会从已同步的记忆中查找相关内容。'],
   ['换手机后怎么找回记忆？', '先在旧设备登录并开启云同步，确认同步完成后，再在新设备登录同一账号并开启同步。旧设备的数据请保留到核对完成。'],
-  ['支持哪些设备？', '目前提供 Android 版。用安卓手机打开下载好的 APK 文件，按系统提示完成安装。若主链接下载不畅，可以使用 GitHub 备用下载。'],
+  ['支持哪些设备？', '安卓版使用 APK 安装。Windows 预览版面向 Windows 10 和 11 的 x64 电脑，提供安装包和解压后可运行的便携版。'],
 ]
 
 function Brand() {
@@ -53,6 +53,59 @@ const manifest = 'https://api.memora.wang/downloads/android/latest.json'
 const domestic = 'https://api.memora.wang/downloads/android/'
 const cdnReleases = 'https://dl.memora.wang/downloads/android/releases/'
 const github = 'https://github.com/JasonZhang453625/memora/releases/'
+const windowsManifest = '/downloads/windows/latest.json'
+
+type WindowsRelease = {
+  version: string
+  installer: { size: number }
+  portable: { size: number }
+}
+
+function WindowsDownloads() {
+  const [release, setRelease] = useState<WindowsRelease | null>(null)
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(windowsManifest, {
+      cache: 'no-store',
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5500)]),
+    })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (
+          data?.schemaVersion === 1 && data.platform === 'windows' && data.arch === 'x64' &&
+          typeof data.version === 'string' && /^\d+\.\d+\.\d+$/.test(data.version) &&
+          Number.isSafeInteger(data.installer?.size) && data.installer.size > 0 &&
+          Number.isSafeInteger(data.portable?.size) && data.portable.size > 0
+        ) {
+          setRelease(data)
+        }
+      })
+      .catch(() => { /* A release may not have been published yet. */ })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [])
+
+  const releasePath = release && `/downloads/windows/releases/v${release.version}/`
+  return <div className="windows-downloads" data-windows-manifest-url={windowsManifest}>
+    <h3>Windows 预览版</h3>
+    {release ? <>
+      <p>Windows 10 / 11 · x64 · v{release.version}</p>
+      <div className="action-row">
+        <GlassButton asChild size="lg" material="tinted" className="bg-neutral-950 text-white" icon={<ArrowDownToLine />} iconPosition="start">
+          <a id="windows-installer-download" download href={`${releasePath}Memora-Setup-${release.version}-win64.exe`}>
+            安装包 · {(release.installer.size / 1048576).toFixed(1)} MB
+          </a>
+        </GlassButton>
+        <GlassButton asChild size="lg" material="tinted" className="bg-neutral-100 text-black">
+          <a id="windows-portable-download" download href={`${releasePath}Memora-${release.version}-win64-portable.zip`}>
+            便携 ZIP · {(release.portable.size / 1048576).toFixed(1)} MB
+          </a>
+        </GlassButton>
+      </div>
+    </> : <p role="status">{loading ? '正在查询 Windows 版本…' : 'Windows 下载暂不可用。'}</p>}
+  </div>
+}
 
 function Download({ fallbackVersion }: { fallbackVersion: string }) {
   const [release, setRelease] = useState({
@@ -78,7 +131,7 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
       .catch(() => { /* Static links also work without the manifest. */ })
   }, [])
 
-  return <section id="download" data-release-manifest-url={manifest} aria-labelledby="download-title">
+  return <section id="download" className="frame" data-release-manifest-url={manifest} aria-labelledby="download-title">
     <div>
       <h2 id="download-title">带上你的记忆海。</h2>
       <p>Android · v{release.version}{release.size} · APK</p>
@@ -90,6 +143,7 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
           <a id="github-download" data-fallback-version={fallbackVersion} href={release.backup}>GitHub 备用下载</a>
         </GlassButton>
       </div>
+      <WindowsDownloads />
     </div>
     <figure>
       <img src="/images/ocean/scan.svg" width="152" height="152" alt="扫码打开官方下载页" loading="lazy" />
@@ -110,7 +164,7 @@ export default function Landing({ fallbackVersion }: { fallbackVersion: string }
         <p>记忆海帮你整理网页、笔记和文件。<span>想找回来时，问 AI 一句就好。</span></p>
         <div className="action-row">
           <GlassButton asChild size="lg" material="tinted" className="bg-neutral-950 text-white" icon={<ArrowDownToLine />} iconPosition="start">
-            <a href="#download">下载安卓版</a>
+            <a href="#download">下载记忆海</a>
           </GlassButton>
           <GlassButton asChild size="lg" material="tinted" className="bg-neutral-100 text-neutral-950" icon={<CirclePlay />} iconPosition="start">
             <a href="#demo">体验演示</a>
