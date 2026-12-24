@@ -73,6 +73,7 @@ import '../styles/global.css';
               <li>邮箱验证码账号登录与多设备管理；</li>
               <li>云端账号同步（记忆、文件夹、筛选组、应用设置及聊天线程与聊天消息）；</li>
               <li>Hosted AI 对话、文章摘要、图片理解与联网搜索（由记忆海后端代理调用上游模型/搜索服务）；</li>
+              <li>（仅 Android 官网直装版）用户主动选择的微信支付会员购买；</li>
               <li>主动开启后的前台剪贴板链接快速收藏检测；</li>
               <li>（仅官网/GitHub 直装版）应用内版本检查与更新下载。</li>
             </ul>
@@ -143,6 +144,22 @@ import '../styles/global.css';
                 <td>仅 Hosted AI 功能必需</td>
               </tr>
               <tr>
+                <td>AI 用量记录（账号内部标识、供应商与模型、输入、输出及缓存 token 数、网页搜索与读取 API 请求次数、计量状态、额度消耗、估算成本及时间）</td>
+                <td>计算每周额度、用量排查与成本统计</td>
+                <td>服务器根据实际发出的 API 请求及供应商返回的用量数据记账，计量记录不含提问、检索词或结果正文</td>
+                <td>中国大陆境内服务器（数据库）</td>
+                <td>账号存续期间；注销后删除</td>
+                <td>仅托管 AI 功能必需</td>
+              </tr>
+              <tr>
+                <td>会员订单信息（账号内部标识、订单编号、支付交易标识、套餐、金额、币种、订单状态及时间）</td>
+                <td>下单、确认付款、发放会员权益、对账与售后</td>
+                <td>您确认购买时创建订单，经微信支付通知或查单核实结果</td>
+                <td>中国大陆境内服务器（数据库）</td>
+                <td>注销时解除订单与账号的关联，按对账、售后和适用法律所需保留必要订单记录</td>
+                <td>仅微信支付购买会员必需</td>
+              </tr>
+              <tr>
                 <td>剪贴板文本（仅检查 URL）</td>
                 <td>快速识别并提示收藏网页链接</td>
                 <td>用户<strong>手动开启</strong>开关后在前台读取</td>
@@ -186,7 +203,7 @@ import '../styles/global.css';
               <tr>
                 <td>网络访问</td>
                 <td><code>android.permission.INTERNET</code></td>
-                <td>用户同意隐私政策后，用于账号登录、云同步、Hosted AI 与联网搜索</td>
+                <td>用户同意隐私政策后，用于账号登录、云同步、Hosted AI、联网搜索及用户主动发起的会员购买</td>
                 <td>仅影响联网功能，本地保存与浏览不受影响</td>
               </tr>
               <tr>
@@ -213,8 +230,12 @@ import '../styles/global.css';
         <p><strong>我们不申请的敏感权限：</strong>通讯录、短信、通话记录、精确定位/粗略定位、麦克风、相机（仅调系统选择器）、读取应用列表、悬浮窗、自启动或后台常驻保活权限。</p>
 
         <h2>5. 第三方信息共享与 SDK 清单</h2>
-        <p><strong>客户端第三方 SDK 声明：</strong>记忆海 Android 客户端<strong>未集成任何第三方统计分析、广告推荐、消息推送、定位追踪或第三方社交登录 SDK</strong>，不存在第三方 SDK 静默收集设备标识符（如 IMEI、OAID、MAC、IMSI）的情况。</p>
-        <p><strong>服务端委托处理与共享清单：</strong>我们不会向任何无关第三方出售、出租或共享您的个人信息。仅当您主动发起 Hosted AI 对话、摘要、识图或联网搜索时，记忆海后端才会将完成该次任务所需的最小内容，通过加密通道（HTTPS）转交给对应的模型或搜索服务提供方：</p>
+        <p><strong>客户端第三方 SDK 声明：</strong>记忆海 Android 客户端<strong>未集成任何第三方统计分析、广告推荐、消息推送、定位追踪或第三方社交登录 SDK</strong>。</p>
+        <ul>
+          <li><strong>微信 Open SDK（深圳市腾讯计算机系统有限公司）</strong>用于 Android 官网直装版的微信支付。购买流程检查设备是否已安装微信。经您阅读相关规则并确认使用微信支付后，App 调用 SDK 跳转至微信，SDK 向微信传递支付订单标识，并向记忆海返回支付结果状态。具体见<a href="https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/RYiYJkLOrQwu0nb8">《微信Open SDK个人信息处理规则》</a>。</li>
+          <li><strong>微信支付（财付通支付科技有限公司）</strong>处理本次付款。记忆海后端通过 HTTPS 提供订单号、商品描述、金额等下单所需信息，接收并核实交易结果。记忆海不保存支付密码、银行卡号或微信付款人身份标识。具体见<a href="https://www.tenpay.com/v3/helpcenter/low/privacy.shtml">《财付通隐私政策》</a>。</li>
+        </ul>
+        <p><strong>服务端 AI 与搜索服务：</strong>我们不会向任何无关第三方出售、出租或共享您的个人信息。仅当您主动发起 Hosted AI 对话、摘要、识图或联网搜索时，记忆海后端才会将完成该次任务所需的最小内容，通过加密通道（HTTPS）转交给对应的模型或搜索服务提供方：</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -261,7 +282,7 @@ import '../styles/global.css';
 
         <h2>6. 数据存储、安全保护与保留期限</h2>
         <ul>
-          <li><strong>存储地点：</strong>账号数据、同步数据及安全审计记录存储于中华人民共和国大陆境内的云服务器（PostgreSQL 数据库，启用 TLS 加密连接）。</li>
+          <li><strong>存储地点：</strong>账号数据、同步数据、会员订单及安全审计记录存储于中华人民共和国大陆境内的云服务器（PostgreSQL 数据库，启用 TLS 加密连接）。</li>
           <li><strong>本地安全：</strong>本机登录凭证（Access Token / Refresh Token）采用 Android Keystore（AES-256-GCM）保护的加密存储箱保存；应用已禁用 Android 自动云备份（<code>android:allowBackup="false"</code>）。</li>
           <li><strong>传输与服务端安全：</strong>全站强制 HTTPS/TLS 传输（禁用明文 HTTP），上游供应商密钥与 AI 运行态输入/结果均使用 AES-256-GCM 加密存储，日志经过严格脱敏过滤。</li>
           <li><strong>同步加密说明：</strong>账号同步数据通过 HTTPS 加密传输，但目前不是端到端加密（E2EE），以便云端检索与多设备协同；受授权边界约束。</li>
@@ -274,7 +295,7 @@ import '../styles/global.css';
           <li><strong>导出副本：</strong>您可在「设置 → 其他 → 数据」随时将本机全部记忆与配置导出为 JSON 备份文件。</li>
           <li><strong>删除内容：</strong>在 App 中删除对话或记忆，会立即删除设备记录并请求删除关联的云端同步项与 Hosted AI run；离线时将在恢复网络后自动重试。</li>
           <li><strong>撤回同意与关闭功能：</strong>您可在「设置 → 隐私、协议与关于」随时查看隐私政策、撤回隐私同意（退回仅本地浏览模式），也可随时在「设置 → 账号」关闭云同步，在「设置 → 其他」关闭剪贴板检测。</li>
-          <li><strong>自助注销账号：</strong>您可随时在 App 中「<strong>设置 → 账号 → 注销账号</strong>」，输入当前邮箱确认后立即永久注销。注销将级联删除该账号的设备、会话、同步数据、Hosted AI runs 与关联记录，仅保留不含个人身份信息的匿名安全审计日志。</li>
+          <li><strong>自助注销账号：</strong>您可随时在 App 中「<strong>设置 → 账号 → 注销账号</strong>」，输入当前邮箱确认后立即永久注销。注销将删除该账号的设备、会话、同步数据、Hosted AI 任务及用量记录，并解除会员订单与账号的关联。必要订单记录及匿名安全审计日志仍会保留。</li>
         </ul>
 
         <h2>8. 未成年人保护</h2>
