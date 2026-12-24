@@ -36,8 +36,7 @@ h1 svg { position: absolute; width: 108%; left: -1%; top: 95%; }
 #faq { display: grid; grid-template-columns: 4fr 6fr; padding: 80px 8%; align-items: start; gap: 32px; border-radius: 24px; background: linear-gradient(135deg, #c1e4ff, #e6f5ff 42%, #a5dfef); }
 #faq h2 { margin-top: 7px; }
 #download { display: flex; align-items: center; justify-content: space-between; width: min(88%, 850px); padding: 120px 0; margin: auto; }
-#download .action-row { margin-top: 24px; justify-content: start; }
-#download .action-row { flex-wrap: wrap; }
+#download .action-row { margin-top: 24px; justify-content: start; flex-wrap: wrap; }
 #download .windows-downloads { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e8e8e8; }
 #download .windows-downloads h3 { font-size: 22px; font-weight: 700; }
 #download .windows-downloads p { margin-top: 8px; }

@@ -52,7 +52,6 @@ function Header() {
 const manifest = 'https://api.memora.wang/downloads/android/latest.json'
 const domestic = 'https://api.memora.wang/downloads/android/'
 const cdnReleases = 'https://dl.memora.wang/downloads/android/releases/'
-const github = 'https://github.com/JasonZhang453625/memora/releases/'
 const windowsManifest = '/downloads/windows/latest.json'
 
 type WindowsRelease = {
@@ -109,7 +108,7 @@ function WindowsDownloads() {
 
 function Download({ fallbackVersion }: { fallbackVersion: string }) {
   const [release, setRelease] = useState({
-    version: fallbackVersion, size: '', primary: domestic + 'latest.apk', backup: github + 'latest/download/app-release.apk',
+    version: fallbackVersion, size: '', primary: domestic + 'latest.apk', arm64: '',
   })
   useEffect(() => {
     if (location.protocol === 'file:') return
@@ -117,6 +116,7 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         if (!data || !/^\d+\.\d+\.\d+$/.test(data.version)) return
+        const arm64Url = `${cdnReleases}v${data.version}/Memora-v${data.version}-arm64-v8a.apk`
         setRelease(prev => ({
           version: data.version,
           size: Number.isFinite(data.size) ? ' · ' + (data.size / 1048576).toFixed(1) + ' MB' : '',
@@ -125,7 +125,7 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
             data.serverUrl?.startsWith(domestic + 'releases/')
               ? data.serverUrl
               : prev.primary,
-          backup: data.githubUrl?.startsWith(github + 'download/') ? data.githubUrl : prev.backup,
+          arm64: data.abis?.['arm64-v8a']?.serverUrl === arm64Url ? arm64Url : '',
         }))
       })
       .catch(() => { /* Static links also work without the manifest. */ })
@@ -139,9 +139,9 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
         <GlassButton asChild size="lg" material="tinted" className="bg-neutral-950 text-white" icon={<ArrowDownToLine />} iconPosition="start">
           <a id="server-download" data-fallback-version={fallbackVersion} href={release.primary}>下载安卓版</a>
         </GlassButton>
-        <GlassButton asChild size="lg" material="tinted" className="bg-neutral-100 text-black" icon={<ArrowUpRight />}>
-          <a id="github-download" data-fallback-version={fallbackVersion} href={release.backup}>GitHub 备用下载</a>
-        </GlassButton>
+        {release.arm64 && <GlassButton asChild size="lg" material="tinted" className="bg-neutral-100 text-black" icon={<ArrowDownToLine />}>
+          <a id="android-arm64-download" href={release.arm64}>下载 ARM64 版</a>
+        </GlassButton>}
       </div>
       <WindowsDownloads />
     </div>
