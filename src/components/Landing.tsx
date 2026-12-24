@@ -20,7 +20,7 @@ const questions = [
   ['记忆会上传到云端吗？', '记忆默认保存在设备上。开启同步后，记忆会同步到账号。使用 AI 功能时，即使关闭了同步，处理任务所需的内容也会发送到后端。'],
   ['忘了标题，怎么找回收藏？', '在「记忆」里试试关键词或标签。如果只记得一个细节，可以到「回忆」里描述它，AI 会从已同步的记忆中查找相关内容。'],
   ['换手机后怎么找回记忆？', '先在旧设备登录并开启云同步，确认同步完成后，再在新设备登录同一账号并开启同步。旧设备的数据请保留到核对完成。'],
-  ['支持哪些设备？', '安卓版使用 APK 安装。Windows 预览版面向 Windows 10 和 11 的 x64 电脑，提供安装包和解压后可运行的便携版。'],
+  ['支持哪些设备？', '安卓版适用于 ARM64 安卓设备，使用 APK 安装。Windows 预览版面向 Windows 10 和 11 的 x64 电脑，提供安装包和解压后可运行的便携版。'],
 ]
 
 function Brand() {
@@ -50,7 +50,6 @@ function Header() {
 }
 
 const manifest = 'https://api.memora.wang/downloads/android/latest.json'
-const domestic = 'https://api.memora.wang/downloads/android/'
 const cdnReleases = 'https://dl.memora.wang/downloads/android/releases/'
 const windowsManifest = '/downloads/windows/latest.json'
 
@@ -106,9 +105,13 @@ function WindowsDownloads() {
   </div>
 }
 
+function androidApkUrl(version: string) {
+  return `${cdnReleases}v${version}/Memora-v${version}-arm64-v8a.apk`
+}
+
 function Download({ fallbackVersion }: { fallbackVersion: string }) {
   const [release, setRelease] = useState({
-    version: fallbackVersion, size: '', primary: domestic + 'latest.apk', arm64: '',
+    version: fallbackVersion, url: androidApkUrl(fallbackVersion), size: '',
   })
   useEffect(() => {
     if (location.protocol === 'file:') return
@@ -116,17 +119,14 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         if (!data || !/^\d+\.\d+\.\d+$/.test(data.version)) return
-        const arm64Url = `${cdnReleases}v${data.version}/Memora-v${data.version}-arm64-v8a.apk`
-        setRelease(prev => ({
+        const url = androidApkUrl(data.version)
+        const artifact = data.requiredAbi === 'arm64-v8a' ? data : data.abis?.['arm64-v8a']
+        if (artifact?.serverUrl !== url) return
+        setRelease({
           version: data.version,
-          size: Number.isFinite(data.size) ? ' · ' + (data.size / 1048576).toFixed(1) + ' MB' : '',
-          primary:
-            data.serverUrl?.startsWith(cdnReleases) ||
-            data.serverUrl?.startsWith(domestic + 'releases/')
-              ? data.serverUrl
-              : prev.primary,
-          arm64: data.abis?.['arm64-v8a']?.serverUrl === arm64Url ? arm64Url : '',
-        }))
+          url,
+          size: Number.isFinite(artifact.size) ? ` · ${(artifact.size / 1048576).toFixed(1)} MB` : '',
+        })
       })
       .catch(() => { /* Static links also work without the manifest. */ })
   }, [])
@@ -134,14 +134,11 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
   return <section id="download" className="frame" data-release-manifest-url={manifest} aria-labelledby="download-title">
     <div>
       <h2 id="download-title">带上你的记忆海。</h2>
-      <p>Android · v{release.version}{release.size} · APK</p>
+      <p>Android · v{release.version} · ARM64 · APK</p>
       <div className="action-row">
         <GlassButton asChild size="lg" material="tinted" className="bg-neutral-950 text-white" icon={<ArrowDownToLine />} iconPosition="start">
-          <a id="server-download" data-fallback-version={fallbackVersion} href={release.primary}>下载安卓版</a>
+          <a id="server-download" data-fallback-version={fallbackVersion} href={release.url}>下载安卓版{release.size}</a>
         </GlassButton>
-        {release.arm64 && <GlassButton asChild size="lg" material="tinted" className="bg-neutral-100 text-black" icon={<ArrowDownToLine />}>
-          <a id="android-arm64-download" href={release.arm64}>下载 ARM64 版</a>
-        </GlassButton>}
       </div>
       <WindowsDownloads />
     </div>
