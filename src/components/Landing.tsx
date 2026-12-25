@@ -50,6 +50,7 @@ function Header() {
 }
 
 const manifest = 'https://api.memora.wang/downloads/android/latest.json'
+const latestAndroidApk = 'https://api.memora.wang/downloads/android/latest.apk'
 const cdnReleases = 'https://dl.memora.wang/downloads/android/releases/'
 const windowsManifest = '/downloads/windows/latest.json'
 
@@ -109,9 +110,9 @@ function androidApkUrl(version: string) {
   return `${cdnReleases}v${version}/Memora-v${version}-arm64-v8a.apk`
 }
 
-function Download({ fallbackVersion }: { fallbackVersion: string }) {
+function Download() {
   const [release, setRelease] = useState({
-    version: fallbackVersion, url: androidApkUrl(fallbackVersion), size: '',
+    version: '', url: latestAndroidApk, size: '',
   })
   useEffect(() => {
     if (location.protocol === 'file:') return
@@ -134,10 +135,10 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
   return <section id="download" className="frame" data-release-manifest-url={manifest} aria-labelledby="download-title">
     <div>
       <h2 id="download-title">带上你的记忆海。</h2>
-      <p>Android · v{release.version} · ARM64 · APK</p>
+      <p>Android{release.version && ` · v${release.version}`} · ARM64 · APK</p>
       <div className="action-row">
         <GlassButton asChild size="lg" material="tinted" className="bg-neutral-950 text-white" icon={<ArrowDownToLine />} iconPosition="start">
-          <a id="server-download" data-fallback-version={fallbackVersion} href={release.url}>下载安卓版{release.size}</a>
+          <a id="server-download" href={release.url}>下载安卓版{release.size}</a>
         </GlassButton>
       </div>
       <WindowsDownloads />
@@ -149,7 +150,7 @@ function Download({ fallbackVersion }: { fallbackVersion: string }) {
   </section>
 }
 
-export default function Landing({ fallbackVersion }: { fallbackVersion: string }) {
+export default function Landing() {
   return <>
     <Header />
     <main>
@@ -189,7 +190,7 @@ export default function Landing({ fallbackVersion }: { fallbackVersion: string }
           )}
         </GlassAccordion>
       </section>
-      <Download fallbackVersion={fallbackVersion} />
+      <Download />
     </main>
     <footer className="frame">
       <Brand />

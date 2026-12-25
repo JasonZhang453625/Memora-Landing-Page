@@ -2,8 +2,6 @@
 import Landing from '../components/Landing';
 import '../styles/landing.css';
 
-// Both deployment workflows replace this literal before building.
-const fallbackVersion = '2.9.27';
 const title = '记忆海 Memora · 你的 AI 记忆助手';
 const description = '把网页、笔记和文件存进记忆海。AI 帮你整理收藏，回答问题，带你回到原文。在线体验 Memora，下载 Android 版或 Windows 预览版。';
 ---
@@ -23,6 +21,6 @@ const description = '把网页、笔记和文件存进记忆海。AI 帮你整�
     <meta property="og:image" content="https://memora.wang/images/coast.webp" />
   </head>
   <body>
-    <Landing client:load fallbackVersion={fallbackVersion} />
+    <Landing client:load />
   </body>
 </html>
